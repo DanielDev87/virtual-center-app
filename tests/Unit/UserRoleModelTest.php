@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class UserRoleModelTest extends TestCase
 {
@@ -13,7 +14,7 @@ class UserRoleModelTest extends TestCase
 
     protected const PASSWORD_HASH = '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi';
 
-    /** @test */
+    #[Test]
     public function is_active_is_cast_to_boolean()
     {
         $role = new UserRole(['is_active' => 1]);
@@ -25,7 +26,7 @@ class UserRoleModelTest extends TestCase
         $this->assertIsBool($inactiveRole->is_active);
     }
 
-    /** @test */
+    #[Test]
     public function users_relation_returns_users_belonging_to_role()
     {
         $role = UserRole::create([
@@ -48,7 +49,7 @@ class UserRoleModelTest extends TestCase
         $this->assertSame($user->user_id, $loaded->users->first()->user_id);
     }
 
-    /** @test */
+    #[Test]
     public function users_relation_excludes_users_from_other_roles()
     {
         $roleA = UserRole::create([

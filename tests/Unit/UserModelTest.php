@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class UserModelTest extends TestCase
 {
@@ -43,7 +44,7 @@ class UserModelTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function role_relationship_returns_expected_role()
     {
         $user = $this->makeUser('Contributor');
@@ -52,7 +53,7 @@ class UserModelTest extends TestCase
         $this->assertSame('Contributor', $user->role->role_name);
     }
 
-    /** @test */
+    #[Test]
     public function is_active_is_cast_to_boolean()
     {
         $activeUser = $this->makeUser('Requester', 1);
@@ -63,7 +64,7 @@ class UserModelTest extends TestCase
         $this->assertFalse($inactiveUser->is_active);
     }
 
-    /** @test */
+    #[Test]
     public function assigned_tickets_relationship_only_returns_active_assignments()
     {
         $requester = $this->makeUser('Requester');

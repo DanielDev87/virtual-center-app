@@ -5,10 +5,11 @@ namespace Tests\Unit;
 use App\Services\BusinessHoursService;
 use Carbon\Carbon;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class BusinessHoursServiceTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function it_pauses_sla_over_the_weekend()
     {
         $service = new BusinessHoursService();
@@ -17,7 +18,7 @@ class BusinessHoursServiceTest extends TestCase
         $this->assertSame('2026-09-07 08:00:00', $deadline->format('Y-m-d H:i:s'));
     }
 
-    /** @test */
+    #[Test]
     public function it_moves_tickets_created_after_hours_to_next_business_start()
     {
         $service = new BusinessHoursService();
@@ -26,7 +27,7 @@ class BusinessHoursServiceTest extends TestCase
         $this->assertSame('2026-09-08 08:00:00', $deadline->format('Y-m-d H:i:s'));
     }
 
-    /** @test */
+    #[Test]
     public function it_counts_only_business_minutes_between_dates()
     {
         $service = new BusinessHoursService();

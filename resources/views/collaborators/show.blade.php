@@ -264,7 +264,7 @@
                             </div>
                         </div>
                         <div class="col-6">
-                            <h4 class="text-success">{{ $collaborator->created_at->diffInDays(now()) }}</h4>
+                            <h4 class="text-success">{{ (int) $collaborator->created_at->diffInDays(now(), true) }}</h4>
                             <small class="text-muted">Días Activo</small>
                         </div>
                     </div>

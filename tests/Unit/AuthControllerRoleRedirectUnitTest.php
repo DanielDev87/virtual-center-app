@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Http\RedirectResponse;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class AuthControllerRoleRedirectUnitTest extends TestCase
 {
@@ -27,7 +28,7 @@ class AuthControllerRoleRedirectUnitTest extends TestCase
         return $user;
     }
 
-    /** @test */
+    #[Test]
     public function redirect_based_on_role_sends_super_admin_tecnico_to_technical_settings()
     {
         $controller = new AuthController();
@@ -37,7 +38,7 @@ class AuthControllerRoleRedirectUnitTest extends TestCase
         $this->assertSame(route('technical.storage-settings.edit'), $response->getTargetUrl());
     }
 
-    /** @test */
+    #[Test]
     public function redirect_based_on_role_sends_admin_to_admin_tickets()
     {
         $controller = new AuthController();
@@ -46,7 +47,7 @@ class AuthControllerRoleRedirectUnitTest extends TestCase
         $this->assertSame(route('admin.tickets.index'), $response->getTargetUrl());
     }
 
-    /** @test */
+    #[Test]
     public function redirect_based_on_role_sends_contributor_to_contributors_dashboard()
     {
         $controller = new AuthController();
@@ -55,7 +56,7 @@ class AuthControllerRoleRedirectUnitTest extends TestCase
         $this->assertSame(route('contributors.dashboard'), $response->getTargetUrl());
     }
 
-    /** @test */
+    #[Test]
     public function redirect_based_on_role_sends_operario_to_operario_dashboard()
     {
         $controller = new AuthController();
@@ -64,7 +65,7 @@ class AuthControllerRoleRedirectUnitTest extends TestCase
         $this->assertSame(route('operario.dashboard'), $response->getTargetUrl());
     }
 
-    /** @test */
+    #[Test]
     public function redirect_based_on_role_sends_monitor_to_monitor_index()
     {
         $controller = new AuthController();
@@ -73,7 +74,7 @@ class AuthControllerRoleRedirectUnitTest extends TestCase
         $this->assertSame(route('monitor.index'), $response->getTargetUrl());
     }
 
-    /** @test */
+    #[Test]
     public function redirect_based_on_role_falls_back_to_service_management_for_other_roles()
     {
         $controller = new AuthController();

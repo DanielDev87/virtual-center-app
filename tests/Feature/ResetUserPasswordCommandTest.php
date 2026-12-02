@@ -6,12 +6,13 @@ use Tests\TestCase;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use PHPUnit\Framework\Attributes\Test;
 
 class ResetUserPasswordCommandTest extends TestCase
 {
     use DatabaseTransactions;
 
-    /** @test */
+    #[Test]
     public function command_resets_password_for_existing_user(): void
     {
         $user = User::factory()->create([
@@ -30,7 +31,7 @@ class ResetUserPasswordCommandTest extends TestCase
         $this->assertTrue(Hash::check('new_secret_123', $user->password));
     }
 
-    /** @test */
+    #[Test]
     public function command_errors_when_user_not_found(): void
     {
         $this->artisan('user:reset-password', [
@@ -40,7 +41,7 @@ class ResetUserPasswordCommandTest extends TestCase
             ->assertExitCode(1);
     }
 
-    /** @test */
+    #[Test]
     public function command_uses_default_password_when_not_provided(): void
     {
         $user = User::factory()->create([

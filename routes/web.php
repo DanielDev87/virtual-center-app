@@ -14,7 +14,7 @@ use App\Http\Controllers\AuthController;
 |--------------------------------------------------------------------------
 |
 | Aquí puede registrar las rutas web de la aplicación. Estas rutas son
-| cargadas por el RouteServiceProvider y todas se asignarán al grupo de
+| cargadas desde bootstrap/app.php y todas se asignarán al grupo de
 | middleware "web".
 |
 */

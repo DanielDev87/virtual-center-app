@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class ProjectManagementTest extends TestCase
 {
@@ -83,7 +84,7 @@ class ProjectManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_access_project_dashboard()
     {
         $ticket = $this->makeTicket();
@@ -94,7 +95,7 @@ class ProjectManagementTest extends TestCase
         $response->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function monitor_can_access_project_dashboard_as_read_only()
     {
         $ticket = $this->makeTicket();
@@ -105,7 +106,7 @@ class ProjectManagementTest extends TestCase
         $response->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_cannot_access_project_dashboard()
     {
         $ticket = $this->makeTicket();
@@ -116,7 +117,7 @@ class ProjectManagementTest extends TestCase
         $response->assertStatus(403);
     }
 
-    /** @test */
+    #[Test]
     public function unauthenticated_user_is_redirected_from_project_dashboard()
     {
         $ticket = $this->makeTicket();
@@ -126,7 +127,7 @@ class ProjectManagementTest extends TestCase
         $response->assertRedirect(route('login'));
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_update_ticket_phase()
     {
         $ticket = $this->makeTicket(1, 'Analysis');
@@ -145,7 +146,7 @@ class ProjectManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function monitor_cannot_update_ticket_phase_due_read_only_mode()
     {
         $ticket = $this->makeTicket(1, 'Analysis');
@@ -164,7 +165,7 @@ class ProjectManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_create_sprint_with_valid_dates()
     {
         $ticket = $this->makeTicket();
@@ -187,7 +188,7 @@ class ProjectManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_cannot_create_sprint_if_end_date_is_before_start_date()
     {
         $ticket = $this->makeTicket();
@@ -209,7 +210,7 @@ class ProjectManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function activating_a_sprint_completes_other_active_sprint_for_same_ticket()
     {
         $ticket = $this->makeTicket();
@@ -249,7 +250,7 @@ class ProjectManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_cannot_assign_task_to_completed_sprint()
     {
         $ticket = $this->makeTicket();
@@ -282,7 +283,7 @@ class ProjectManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function update_task_status_to_done_recalculates_progress_and_moves_ticket_to_in_progress()
     {
         $ticket = $this->makeTicket(1, 'Development');
@@ -324,7 +325,7 @@ class ProjectManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function cannot_update_task_status_when_ticket_is_completed()
     {
         $ticket = $this->makeTicket(3, 'Evaluation');

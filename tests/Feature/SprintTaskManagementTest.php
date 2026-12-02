@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class SprintTaskManagementTest extends TestCase
 {
@@ -70,7 +71,7 @@ class SprintTaskManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_can_create_sprint_on_assigned_ticket()
     {
         $ticket = $this->makeTicketForContributor();
@@ -93,7 +94,7 @@ class SprintTaskManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_cannot_create_sprint_on_finalized_ticket()
     {
         $ticket = $this->makeTicketForContributor(3);
@@ -112,7 +113,7 @@ class SprintTaskManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_can_create_task_with_default_todo_status()
     {
         $ticket = $this->makeTicketForContributor();
@@ -135,7 +136,7 @@ class SprintTaskManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_can_update_task_to_done_and_auto_progress_to_100()
     {
         $ticket = $this->makeTicketForContributor(1);
@@ -176,7 +177,7 @@ class SprintTaskManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_cannot_assign_task_to_completed_sprint()
     {
         $ticket = $this->makeTicketForContributor();
@@ -209,7 +210,7 @@ class SprintTaskManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function non_assigned_contributor_cannot_create_task_for_ticket()
     {
         $ticket = $this->makeTicketForContributor();

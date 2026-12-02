@@ -10,6 +10,7 @@ use App\Models\UserRole;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Carbon;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class TicketAssignmentModelTest extends TestCase
 {
@@ -50,7 +51,7 @@ class TicketAssignmentModelTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function assigned_at_is_cast_to_datetime()
     {
         $requester = $this->makeUser('Requester');
@@ -68,7 +69,7 @@ class TicketAssignmentModelTest extends TestCase
         $this->assertInstanceOf(Carbon::class, $assignment->assigned_at);
     }
 
-    /** @test */
+    #[Test]
     public function ticket_and_mediator_relationships_return_expected_models()
     {
         $requester = $this->makeUser('Requester');
@@ -87,7 +88,7 @@ class TicketAssignmentModelTest extends TestCase
         $this->assertSame($contributor->user_id, $assignment->mediator->user_id);
     }
 
-    /** @test */
+    #[Test]
     public function assigned_by_user_relationship_returns_assigner()
     {
         $requester = $this->makeUser('Requester');

@@ -10,6 +10,7 @@ use App\Models\UserRole;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class AdminCatalogTest extends TestCase
 {
@@ -68,7 +69,7 @@ class AdminCatalogTest extends TestCase
     //  Tipos de Solicitud (Request Types / Tópicos)
     // =========================================================================
 
-    /** @test */
+    #[Test]
     public function admin_can_create_a_request_type()
     {
         $response = $this->actingAs($this->admin)
@@ -82,7 +83,7 @@ class AdminCatalogTest extends TestCase
         $response->assertSessionHas('success');
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_assign_operario_as_request_type_responsible()
     {
         $operarioRole = UserRole::firstOrCreate(['role_name' => 'Operario'], ['is_active' => true]);
@@ -117,7 +118,7 @@ class AdminCatalogTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_cannot_create_request_type_without_required_fields()
     {
         $response = $this->actingAs($this->admin)
@@ -126,7 +127,7 @@ class AdminCatalogTest extends TestCase
         $response->assertSessionHasErrors(['type_name']);
     }
 
-    /** @test */
+    #[Test]
     public function admin_cannot_create_request_type_without_any_global_or_regional_responsible()
     {
         $response = $this->actingAs($this->admin)
@@ -137,7 +138,7 @@ class AdminCatalogTest extends TestCase
         $response->assertSessionHasErrors(['regional_assignments']);
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_update_a_request_type()
     {
         $rt = RequestType::create([
@@ -160,7 +161,7 @@ class AdminCatalogTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_assign_multiple_regional_collaborators_to_a_request_type()
     {
         if (!Schema::hasTable('request_type_regional_assignments')) {
@@ -203,7 +204,7 @@ class AdminCatalogTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_assign_area_admin_as_regional_leader_for_a_request_type()
     {
         if (!Schema::hasTable('request_type_regional_assignments')) {
@@ -249,7 +250,7 @@ class AdminCatalogTest extends TestCase
         $this->assertSame((int) $areaAdminUser->user_id, (int) $requestType->gestor_id);
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_delete_request_type_without_tickets()
     {
         $rt = RequestType::create([
@@ -266,7 +267,7 @@ class AdminCatalogTest extends TestCase
         $this->assertDatabaseMissing('request_types', ['type_id' => $rt->type_id]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_cannot_delete_request_type_with_associated_tickets()
     {
         $rt = RequestType::create([
@@ -297,7 +298,7 @@ class AdminCatalogTest extends TestCase
     //  Instituciones
     // =========================================================================
 
-    /** @test */
+    #[Test]
     public function admin_can_create_an_institution()
     {
         $name = 'Institución Test ' . uniqid();
@@ -312,7 +313,7 @@ class AdminCatalogTest extends TestCase
         $this->assertDatabaseHas('institutions', ['institution_name' => $name]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_cannot_create_institution_without_name()
     {
         $response = $this->actingAs($this->admin)
@@ -321,7 +322,7 @@ class AdminCatalogTest extends TestCase
         $response->assertSessionHasErrors('institution_name');
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_update_an_institution()
     {
         $institution = Institution::create([
@@ -340,7 +341,7 @@ class AdminCatalogTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_deactivate_an_institution()
     {
         $institution = Institution::create([
@@ -363,7 +364,7 @@ class AdminCatalogTest extends TestCase
     //  Control de acceso — rutas admin bloqueadas para no-admin
     // =========================================================================
 
-    /** @test */
+    #[Test]
     public function requester_cannot_access_admin_request_types_index()
     {
         $response = $this->actingAs($this->requester)
@@ -372,7 +373,7 @@ class AdminCatalogTest extends TestCase
         $response->assertStatus(403);
     }
 
-    /** @test */
+    #[Test]
     public function requester_cannot_create_request_type()
     {
         $response = $this->actingAs($this->requester)
@@ -384,7 +385,7 @@ class AdminCatalogTest extends TestCase
         $response->assertStatus(403);
     }
 
-    /** @test */
+    #[Test]
     public function requester_cannot_access_institutions_index()
     {
         $response = $this->actingAs($this->requester)

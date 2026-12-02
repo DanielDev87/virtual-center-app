@@ -14,6 +14,7 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
 use Mockery;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class ServiceManagementControllerEvidenceStorageUnitTest extends TestCase
 {
@@ -61,7 +62,7 @@ class ServiceManagementControllerEvidenceStorageUnitTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function store_evidence_file_persists_filesystem_record_when_provider_is_filesystem()
     {
         AppSetting::setValue('evidence_storage_provider', 'filesystem');
@@ -91,7 +92,7 @@ class ServiceManagementControllerEvidenceStorageUnitTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function store_evidence_file_falls_back_to_local_when_google_drive_is_not_configured()
     {
         AppSetting::setValue('evidence_storage_provider', 'google_drive');

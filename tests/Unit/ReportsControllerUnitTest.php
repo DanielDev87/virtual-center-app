@@ -6,6 +6,7 @@ use App\Http\Controllers\ReportsController;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class ReportsControllerUnitTest extends TestCase
 {
@@ -18,7 +19,7 @@ class ReportsControllerUnitTest extends TestCase
         return $m->invokeArgs($instance, $args);
     }
 
-    /** @test */
+    #[Test]
     public function resolve_export_format_accepts_csv_case_insensitive()
     {
         $controller = new ReportsController();
@@ -29,7 +30,7 @@ class ReportsControllerUnitTest extends TestCase
         $this->assertSame('csv', $result);
     }
 
-    /** @test */
+    #[Test]
     public function resolve_export_format_accepts_pdf_format()
     {
         $controller = new ReportsController();
@@ -40,7 +41,7 @@ class ReportsControllerUnitTest extends TestCase
         $this->assertSame('pdf', $result);
     }
 
-    /** @test */
+    #[Test]
     public function clean_filters_removes_null_and_empty_string_but_keeps_zero_values()
     {
         $controller = new ReportsController();
@@ -60,7 +61,7 @@ class ReportsControllerUnitTest extends TestCase
         $this->assertSame('valor', $result['e']);
     }
 
-    /** @test */
+    #[Test]
     public function ensure_filters_applied_returns_redirect_when_all_filters_are_missing()
     {
         $controller = new ReportsController();
@@ -72,7 +73,7 @@ class ReportsControllerUnitTest extends TestCase
         $this->assertStringContainsString('/admin/reports', $result->getTargetUrl());
     }
 
-    /** @test */
+    #[Test]
     public function ensure_filters_applied_returns_null_when_a_filter_with_zero_string_is_present()
     {
         $controller = new ReportsController();

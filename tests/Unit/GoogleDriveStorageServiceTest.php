@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Config;
 use Mockery;
 use ReflectionClass;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class GoogleDriveStorageServiceTest extends TestCase
 {
@@ -18,7 +19,7 @@ class GoogleDriveStorageServiceTest extends TestCase
         parent::tearDown();
     }
 
-    /** @test */
+    #[Test]
     public function is_configured_returns_false_when_service_disabled_or_missing_credentials()
     {
         Config::set('services.google_drive.enabled', false);
@@ -31,7 +32,7 @@ class GoogleDriveStorageServiceTest extends TestCase
         $this->assertFalse($service->isConfigured());
     }
 
-    /** @test */
+    #[Test]
     public function is_configured_returns_true_when_enabled_and_credentials_exist()
     {
         Config::set('services.google_drive.enabled', true);
@@ -44,7 +45,7 @@ class GoogleDriveStorageServiceTest extends TestCase
         $this->assertTrue($service->isConfigured());
     }
 
-    /** @test */
+    #[Test]
     public function upload_evidence_returns_null_when_not_configured()
     {
         Config::set('services.google_drive.enabled', false);
@@ -57,7 +58,7 @@ class GoogleDriveStorageServiceTest extends TestCase
         $this->assertNull($result);
     }
 
-    /** @test */
+    #[Test]
     public function http_options_respects_timeout_and_verify_ssl_flag()
     {
         Config::set('services.google_drive.verify_ssl', false);
@@ -74,7 +75,7 @@ class GoogleDriveStorageServiceTest extends TestCase
         $this->assertFalse($result['verify']);
     }
 
-    /** @test */
+    #[Test]
     public function make_file_public_calls_permissions_endpoint_when_request_succeeds()
     {
         $service = new GoogleDriveStorageService();
@@ -103,7 +104,7 @@ class GoogleDriveStorageServiceTest extends TestCase
         $this->assertTrue(true);
     }
 
-    /** @test */
+    #[Test]
     public function make_file_public_swallows_exceptions_without_throwing()
     {
         $service = new GoogleDriveStorageService();

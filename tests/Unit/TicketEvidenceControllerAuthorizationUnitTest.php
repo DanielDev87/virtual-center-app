@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\UserRole;
 use Mockery;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class TicketEvidenceControllerAuthorizationUnitTest extends TestCase
 {
@@ -55,7 +56,7 @@ class TicketEvidenceControllerAuthorizationUnitTest extends TestCase
         };
     }
 
-    /** @test */
+    #[Test]
     public function admin_monitor_and_super_admin_tecnico_always_have_access()
     {
         $controller = new TicketEvidenceController();
@@ -67,7 +68,7 @@ class TicketEvidenceControllerAuthorizationUnitTest extends TestCase
         $this->assertTrue($this->invokePrivate($controller, 'canAccessEvidence', [$this->makeUser(3, 'Super Admin Tecnico'), $ticket]));
     }
 
-    /** @test */
+    #[Test]
     public function requester_has_access_only_to_own_ticket()
     {
         $controller = new TicketEvidenceController();
@@ -82,7 +83,7 @@ class TicketEvidenceControllerAuthorizationUnitTest extends TestCase
         $this->assertFalse($this->invokePrivate($controller, 'canAccessEvidence', [$requester, $otherTicket]));
     }
 
-    /** @test */
+    #[Test]
     public function contributor_has_access_when_is_primary_mediator()
     {
         $controller = new TicketEvidenceController();
@@ -96,7 +97,7 @@ class TicketEvidenceControllerAuthorizationUnitTest extends TestCase
         $this->assertTrue($this->invokePrivate($controller, 'canAccessEvidence', [$contributor, $ticket]));
     }
 
-    /** @test */
+    #[Test]
     public function contributor_has_access_when_has_active_assignment()
     {
         $controller = new TicketEvidenceController();
@@ -112,7 +113,7 @@ class TicketEvidenceControllerAuthorizationUnitTest extends TestCase
         $this->assertTrue($this->invokePrivate($controller, 'canAccessEvidence', [$contributor, $ticket]));
     }
 
-    /** @test */
+    #[Test]
     public function contributor_without_primary_or_active_assignment_is_denied()
     {
         $controller = new TicketEvidenceController();

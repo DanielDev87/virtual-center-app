@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 |
 | Aquí puede registrar las rutas de la API de la aplicación. Estas rutas son
-| cargadas por el RouteServiceProvider y todas se asignarán al grupo de
+| cargadas desde bootstrap/app.php y todas se asignarán al grupo de
 | middleware "api".
 |
 */

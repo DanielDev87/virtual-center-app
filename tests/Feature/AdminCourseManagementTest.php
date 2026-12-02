@@ -11,6 +11,7 @@ use App\Models\UserRole;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class AdminCourseManagementTest extends TestCase
 {
@@ -69,7 +70,7 @@ class AdminCourseManagementTest extends TestCase
         return [$institution, $faculty, $programA, $programB, $programC];
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_store_course_with_multiple_program_ids_and_sync_pivot()
     {
         $admin = $this->createAdmin();
@@ -107,7 +108,7 @@ class AdminCourseManagementTest extends TestCase
         $this->assertSame($expected, $pivotProgramIds);
     }
 
-    /** @test */
+    #[Test]
     public function update_without_program_ids_falls_back_to_program_id_and_resyncs_pivot()
     {
         $admin = $this->createAdmin();
@@ -150,7 +151,7 @@ class AdminCourseManagementTest extends TestCase
         $this->assertSame([(int) $programC->program_id], $pivotProgramIds);
     }
 
-    /** @test */
+    #[Test]
     public function index_filter_by_program_id_includes_courses_linked_through_pivot()
     {
         $admin = $this->createAdmin();

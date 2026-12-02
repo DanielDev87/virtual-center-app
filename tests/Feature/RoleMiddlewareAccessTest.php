@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class RoleMiddlewareAccessTest extends TestCase
 {
@@ -26,7 +27,7 @@ class RoleMiddlewareAccessTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_access_dashboard_route()
     {
         $admin = $this->makeUser('Admin');
@@ -36,7 +37,7 @@ class RoleMiddlewareAccessTest extends TestCase
         $response->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function admin_cannot_access_super_admin_technical_route()
     {
         $admin = $this->makeUser('Admin');
@@ -46,7 +47,7 @@ class RoleMiddlewareAccessTest extends TestCase
         $response->assertStatus(403);
     }
 
-    /** @test */
+    #[Test]
     public function super_admin_tecnico_can_access_technical_storage_settings()
     {
         $superAdmin = $this->makeUser('Super Admin Tecnico');
@@ -56,7 +57,7 @@ class RoleMiddlewareAccessTest extends TestCase
         $response->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function super_admin_tecnico_cannot_access_admin_routes()
     {
         $superAdmin = $this->makeUser('Super Admin Tecnico');

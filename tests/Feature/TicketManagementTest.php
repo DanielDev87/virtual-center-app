@@ -17,6 +17,7 @@ use App\Models\TicketJoinRequest;
 use App\Models\TicketAssociationRequest;
 use App\Models\Area;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class TicketManagementTest extends TestCase
 {
@@ -77,7 +78,7 @@ class TicketManagementTest extends TestCase
         $this->jobPosition = JobPosition::firstOrCreate(['position_name' => 'Developer Test'], ['position_color' => '#000000']);
     }
 
-    /** @test */
+    #[Test]
     public function requester_can_create_a_ticket()
     {
         // We simulate the post request to the store route
@@ -114,7 +115,7 @@ class TicketManagementTest extends TestCase
         $this->assertDatabaseHas('tickets', ['ticket_id' => $ticket->ticket_id]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_assign_contributor()
     {
         if (Schema::hasTable('request_type_user')) {
@@ -146,7 +147,7 @@ class TicketManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_cancellation_notifies_requester_with_reason()
     {
         Mail::fake();
@@ -178,7 +179,7 @@ class TicketManagementTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function contributor_can_request_and_responsible_contributor_can_approve_team_join()
     {
         $secondaryContributor = User::create([
@@ -233,7 +234,7 @@ class TicketManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_association_requires_area_admin_approval()
     {
         $areaAdminRole = UserRole::firstOrCreate(['role_name' => 'Admin Área'], ['is_active' => true]);
@@ -279,7 +280,7 @@ class TicketManagementTest extends TestCase
         $this->assertNull($child->fresh()->parent_ticket_id);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_can_transfer_ticket_to_a_topic_in_another_area()
     {
         $sourceArea = Area::create(['area_name' => 'Source Area ' . uniqid(), 'is_active' => true]);
@@ -324,7 +325,7 @@ class TicketManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_can_request_multiple_ticket_associations_in_one_request()
     {
         $this->requestType->collaborators()->syncWithoutDetaching([$this->contributor->user_id]);
@@ -361,7 +362,7 @@ class TicketManagementTest extends TestCase
         $this->assertTrue($requests->every(fn ($item) => $item->status === 'pending'));
     }
 
-    /** @test */
+    #[Test]
     public function area_admin_out_of_scope_association_request_is_resolved_and_requester_is_notified()
     {
         Mail::fake();
@@ -447,7 +448,7 @@ class TicketManagementTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function legacy_primary_assignment_records_who_assigned_operario()
     {
         $ticket = Ticket::create([
@@ -479,7 +480,7 @@ class TicketManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_mark_a_returned_ticket_alert_as_read()
     {
         $ticket = Ticket::create([
@@ -510,7 +511,7 @@ class TicketManagementTest extends TestCase
         $this->assertNotNull($assignment->fresh()->returned_alert_read_at);
     }
 
-    /** @test */
+    #[Test]
     public function operario_can_return_assigned_ticket_with_a_reason()
     {
         Mail::fake();
@@ -558,7 +559,7 @@ class TicketManagementTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function operario_marks_ticket_as_realizado_instead_of_completado()
     {
         $ticket = Ticket::create([
@@ -598,7 +599,7 @@ class TicketManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function only_primary_operario_can_mark_ticket_as_realizado()
     {
         $secondaryOperario = User::create([
@@ -643,7 +644,7 @@ class TicketManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function operario_cannot_modify_ticket_when_contributor_is_in_team()
     {
         $ticket = Ticket::create([
@@ -681,7 +682,7 @@ class TicketManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_can_update_progress()
     {
         $ticket = Ticket::create([
@@ -716,7 +717,7 @@ class TicketManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_cannot_close_ticket_if_incomplete()
     {
         $ticket = Ticket::create([
@@ -743,7 +744,7 @@ class TicketManagementTest extends TestCase
         $response->assertSessionHas('error');
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_close_ticket_if_all_conditions_met()
     {
         $ticket = Ticket::create([
@@ -783,7 +784,7 @@ class TicketManagementTest extends TestCase
         $this->assertEquals('http://example.com', $ticket->fresh()->resource_link);
     }
 
-    /** @test */
+    #[Test]
     public function closing_parent_ticket_propagates_completion_to_associated_ticket()
     {
         Mail::fake();
@@ -845,7 +846,7 @@ class TicketManagementTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_reopen_ticket()
     {
         $ticket = Ticket::create([
@@ -868,7 +869,7 @@ class TicketManagementTest extends TestCase
         $this->assertEquals(0, $freshTicket->progress_percentage);
         $this->assertTrue((bool)$freshTicket->is_reopened);
     }
-    /** @test */
+    #[Test]
     public function requester_can_see_resource_link_when_ticket_is_closed()
     {
         // 1. Setup: Create ticket and user

@@ -13,6 +13,7 @@ use App\Models\UserRole;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class AreaAdminRegionalScopeTest extends TestCase
 {
@@ -20,7 +21,7 @@ class AreaAdminRegionalScopeTest extends TestCase
 
     private const PASSWORD_HASH = '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi';
 
-    /** @test */
+    #[Test]
     public function area_admin_only_sees_tickets_for_his_regional_assignment_in_regionalized_topics()
     {
         if (!Schema::hasTable('request_type_regional_assignments')) {

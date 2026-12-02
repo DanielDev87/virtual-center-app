@@ -12,6 +12,7 @@ use Illuminate\Validation\ValidationException;
 use Mockery;
 use ReflectionClass;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class TechnicalStorageSettingsControllerUnitTest extends TestCase
 {
@@ -32,7 +33,7 @@ class TechnicalStorageSettingsControllerUnitTest extends TestCase
         return $targetMethod->invokeArgs($instance, $args);
     }
 
-    /** @test */
+    #[Test]
     public function set_setting_unless_blank_does_not_overwrite_value_with_empty_string()
     {
         AppSetting::setValue('custom_storage_key', 'existing-value');
@@ -43,7 +44,7 @@ class TechnicalStorageSettingsControllerUnitTest extends TestCase
         $this->assertSame('existing-value', AppSetting::getValue('custom_storage_key'));
     }
 
-    /** @test */
+    #[Test]
     public function set_setting_unless_blank_updates_value_when_non_blank_is_provided()
     {
         AppSetting::setValue('custom_storage_secret', 'old-secret');
@@ -54,7 +55,7 @@ class TechnicalStorageSettingsControllerUnitTest extends TestCase
         $this->assertSame('new-secret', AppSetting::getValue('custom_storage_secret'));
     }
 
-    /** @test */
+    #[Test]
     public function update_persists_provider_and_paths_into_app_settings()
     {
         $controller = new TechnicalStorageSettingsController();
@@ -93,7 +94,7 @@ class TechnicalStorageSettingsControllerUnitTest extends TestCase
         $this->assertSame('1', AppSetting::getValue('custom_storage_use_path_style'));
     }
 
-    /** @test */
+    #[Test]
     public function validate_storage_path_input_accepts_absolute_and_relative_paths()
     {
         $controller = new TechnicalStorageSettingsController();
@@ -108,7 +109,7 @@ class TechnicalStorageSettingsControllerUnitTest extends TestCase
         $this->assertSame($relativePath, $validatedRelative);
     }
 
-    /** @test */
+    #[Test]
     public function validate_storage_path_input_rejects_parent_directory_segments()
     {
         $this->expectException(ValidationException::class);
