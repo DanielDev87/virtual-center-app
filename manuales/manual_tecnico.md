@@ -29,7 +29,7 @@
 
 **Nombre**: Virtual Center (metodología base ADDIE)  
 **Versión**: 1.0  
-**Framework**: Laravel 10.x  
+**Framework**: Laravel 13.x  
 **PHP**: 8.4.13  
 **Base de Datos**: MySQL/MariaDB  
 
@@ -91,7 +91,7 @@ Sistema de gestión de servicios educativos que integra la metodología ADDIE co
 ### Stack Tecnológico
 
 **Backend**:
-- Laravel 10.x (PHP Framework)
+- Laravel 13.x (PHP Framework)
 - Eloquent ORM
 - Blade Template Engine
 - Laravel Authentication

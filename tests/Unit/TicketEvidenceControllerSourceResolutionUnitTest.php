@@ -11,6 +11,7 @@ use Illuminate\Http\RedirectResponse;
 use Mockery;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class TicketEvidenceControllerSourceResolutionUnitTest extends TestCase
 {
@@ -47,7 +48,7 @@ class TicketEvidenceControllerSourceResolutionUnitTest extends TestCase
         };
 
         $relation = Mockery::mock();
-        $relation->shouldReceive('with')->with('assignments')->andReturnSelf();
+        $relation->shouldReceive('with')->with(['assignments', 'requestType.regionalAssignments'])->andReturnSelf();
         $relation->shouldReceive('first')->andReturn($ticketStub);
 
         $evidence = Mockery::mock(TicketEvidence::class)->makePartial();
@@ -60,7 +61,7 @@ class TicketEvidenceControllerSourceResolutionUnitTest extends TestCase
         return $evidence;
     }
 
-    /** @test */
+    #[Test]
     public function view_redirects_to_external_url_for_google_drive_evidence()
     {
         $admin = $this->makeAdmin();
@@ -78,7 +79,7 @@ class TicketEvidenceControllerSourceResolutionUnitTest extends TestCase
         $this->assertSame('https://drive.google.com/file/d/abc/view', $response->getTargetUrl());
     }
 
-    /** @test */
+    #[Test]
     public function view_throws_404_when_storage_origin_is_not_resolvable()
     {
         $admin = $this->makeAdmin();
@@ -100,7 +101,7 @@ class TicketEvidenceControllerSourceResolutionUnitTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function inline_throws_404_when_mime_type_is_not_image()
     {
         $admin = $this->makeAdmin();

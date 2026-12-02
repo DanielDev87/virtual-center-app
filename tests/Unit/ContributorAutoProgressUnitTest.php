@@ -5,6 +5,7 @@ namespace Tests\Unit;
 use PHPUnit\Framework\TestCase;
 use App\Http\Controllers\ContributorController;
 use ReflectionMethod;
+use PHPUnit\Framework\Attributes\Test;
 
 class ContributorAutoProgressUnitTest extends TestCase
 {
@@ -48,7 +49,7 @@ class ContributorAutoProgressUnitTest extends TestCase
         return $ticket;
     }
 
-    /** @test */
+    #[Test]
     public function computeAutoProgress_returns_zero_when_no_tasks(): void
     {
         $ticket = $this->makeTicketWithTasks([]);
@@ -56,7 +57,7 @@ class ContributorAutoProgressUnitTest extends TestCase
         $this->assertSame(0, $result);
     }
 
-    /** @test */
+    #[Test]
     public function computeAutoProgress_returns_correct_percentage(): void
     {
         // 2 done out of 4 = 50%
@@ -65,7 +66,7 @@ class ContributorAutoProgressUnitTest extends TestCase
         $this->assertSame(50, $result);
     }
 
-    /** @test */
+    #[Test]
     public function computeAutoProgress_rounds_correctly(): void
     {
         // 1 done out of 3 = 33.33... rounds to 33
@@ -74,7 +75,7 @@ class ContributorAutoProgressUnitTest extends TestCase
         $this->assertSame(33, $result);
     }
 
-    /** @test */
+    #[Test]
     public function recalculateTicketProgress_promotes_status_to_in_progress(): void
     {
         // progress > 0 and status == 1 → should update status to 2
@@ -87,7 +88,7 @@ class ContributorAutoProgressUnitTest extends TestCase
         $this->assertSame(2, $ticket->updated['status']);
     }
 
-    /** @test */
+    #[Test]
     public function recalculateTicketProgress_does_not_auto_close_when_progress_is_100(): void
     {
         // progress == 100 and status == 2 → keep in_progress (no auto-close)
@@ -98,7 +99,7 @@ class ContributorAutoProgressUnitTest extends TestCase
         $this->assertArrayNotHasKey('status', $ticket->updated);
     }
 
-    /** @test */
+    #[Test]
     public function isFinalizado_returns_true_for_completado_and_cancelado(): void
     {
         // Status 3 = Completado, 4 = Cancelado
@@ -111,7 +112,7 @@ class ContributorAutoProgressUnitTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function isFinalizado_returns_false_for_open_and_in_progress(): void
     {
         foreach ([1, 2] as $status) {

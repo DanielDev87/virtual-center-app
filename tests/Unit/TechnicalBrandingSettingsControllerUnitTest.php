@@ -10,6 +10,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use ReflectionClass;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class TechnicalBrandingSettingsControllerUnitTest extends TestCase
 {
@@ -24,7 +25,7 @@ class TechnicalBrandingSettingsControllerUnitTest extends TestCase
         return $targetMethod->invokeArgs($instance, $args);
     }
 
-    /** @test */
+    #[Test]
     public function rules_include_expected_branding_constraints()
     {
         $controller = new TechnicalBrandingSettingsController();
@@ -41,7 +42,7 @@ class TechnicalBrandingSettingsControllerUnitTest extends TestCase
         $this->assertArrayHasKey('mail_smtp_encryption', $rules);
     }
 
-    /** @test */
+    #[Test]
     public function file_rules_include_expected_upload_constraints()
     {
         $controller = new TechnicalBrandingSettingsController();
@@ -53,7 +54,7 @@ class TechnicalBrandingSettingsControllerUnitTest extends TestCase
         $this->assertArrayHasKey('branding_favicon_file', $rules);
     }
 
-    /** @test */
+    #[Test]
     public function import_returns_error_when_json_format_is_invalid()
     {
         $controller = new TechnicalBrandingSettingsController();
@@ -68,7 +69,7 @@ class TechnicalBrandingSettingsControllerUnitTest extends TestCase
         $this->assertStringContainsString('formato de branding valido', session('error'));
     }
 
-    /** @test */
+    #[Test]
     public function import_persists_only_allowed_settings_from_valid_payload()
     {
         $controller = new TechnicalBrandingSettingsController();
@@ -77,6 +78,7 @@ class TechnicalBrandingSettingsControllerUnitTest extends TestCase
             'format' => 'app-branding-v1',
             'settings' => [
                 'branding_app_name' => 'Nombre Nuevo',
+                'branding_institution_name' => 'Institucion Nueva',
                 'branding_short_name' => 'NN',
                 'branding_logo_path' => 'img/logo.png',
                 'branding_footer_logo_path' => 'img/footer.png',
@@ -99,6 +101,7 @@ class TechnicalBrandingSettingsControllerUnitTest extends TestCase
 
         $this->assertSame(302, $response->getStatusCode());
         $this->assertSame('Nombre Nuevo', AppSetting::getValue('branding_app_name'));
+        $this->assertSame('Institucion Nueva', AppSetting::getValue('branding_institution_name'));
         $this->assertSame('#112233', AppSetting::getValue('branding_primary_color'));
         $this->assertSame('Mesa de Ayuda ULA', AppSetting::getValue('mail_from_name'));
         $this->assertSame('no-reply@ula.edu', AppSetting::getValue('mail_from_address'));
@@ -108,7 +111,61 @@ class TechnicalBrandingSettingsControllerUnitTest extends TestCase
         $this->assertNull(AppSetting::where('setting_key', 'unexpected_key')->value('setting_value'));
     }
 
-    /** @test */
+    private function legacyBrandingPayload(): string
+    {
+        // Formato exportado antes de HU-055: sin branding_institution_name.
+        return json_encode([
+            'format' => 'app-branding-v1',
+            'settings' => [
+                'branding_app_name' => 'Nombre Legado',
+                'branding_short_name' => 'NL',
+                'branding_logo_path' => 'img/logo.png',
+                'branding_footer_logo_path' => 'img/footer.png',
+                'branding_favicon_path' => 'img/favicon.png',
+                'branding_primary_color' => '#112233',
+                'branding_secondary_color' => '#445566',
+                'mail_from_name' => 'Mesa de Ayuda',
+                'mail_from_address' => 'no-reply@ula.edu',
+                'mail_smtp_host' => 'smtp.office365.com',
+                'mail_smtp_port' => '587',
+                'mail_smtp_encryption' => 'tls',
+            ],
+        ]);
+    }
+
+    private function importPayload(string $payload)
+    {
+        $file = UploadedFile::fake()->createWithContent('branding-legacy.json', $payload);
+        $request = Request::create('/technical/branding-settings/import', 'POST', [], [], ['branding_file' => $file]);
+
+        return (new TechnicalBrandingSettingsController())->import($request);
+    }
+
+    #[Test]
+    public function import_of_legacy_file_keeps_current_institution_name()
+    {
+        AppSetting::setValue('branding_institution_name', 'Institucion Actual');
+
+        $response = $this->importPayload($this->legacyBrandingPayload());
+
+        $this->assertSame(302, $response->getStatusCode());
+        $this->assertSame('Nombre Legado', AppSetting::getValue('branding_app_name'));
+        $this->assertSame('Institucion Actual', AppSetting::getValue('branding_institution_name'));
+    }
+
+    #[Test]
+    public function import_of_legacy_file_uses_default_institution_name_when_none_is_stored()
+    {
+        AppSetting::where('setting_key', 'branding_institution_name')->delete();
+
+        $response = $this->importPayload($this->legacyBrandingPayload());
+
+        $this->assertSame(302, $response->getStatusCode());
+        $this->assertSame('Nombre Legado', AppSetting::getValue('branding_app_name'));
+        $this->assertSame('Mesa de Servicio', AppSetting::getValue('branding_institution_name'));
+    }
+
+    #[Test]
     public function store_branding_image_returns_storage_public_path()
     {
         Storage::fake('public');

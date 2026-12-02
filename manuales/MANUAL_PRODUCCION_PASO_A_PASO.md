@@ -10,7 +10,7 @@ Objetivo:
 
 Alcance:
 - Ubuntu 22.04 o 24.04
-- Nginx + PHP 8.2 + MySQL 8 o MariaDB 10.6+
+- Nginx + PHP 8.3 + MySQL 8 o MariaDB 10.6+
 - Build de frontend con Node 18+
 - Operacion con logs, backups, workers y scheduler (si aplica)
 
@@ -37,7 +37,7 @@ Paquetes base:
 ```bash
 sudo apt update
 sudo apt install -y nginx mysql-server unzip git curl supervisor
-sudo apt install -y php8.2-fpm php8.2-cli php8.2-mysql php8.2-mbstring php8.2-xml php8.2-curl php8.2-zip php8.2-bcmath php8.2-intl php8.2-gd php8.2-fileinfo
+sudo apt install -y php8.3-fpm php8.3-cli php8.3-mysql php8.3-mbstring php8.3-xml php8.3-curl php8.3-zip php8.3-bcmath php8.3-intl php8.3-gd php8.3-fileinfo
 ```
 
 Composer:
@@ -220,7 +220,7 @@ server {
 
     location ~ \.php$ {
         include snippets/fastcgi-php.conf;
-        fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
         fastcgi_read_timeout 300;
     }
 
@@ -331,7 +331,7 @@ Ejecutar y documentar:
 
 ```bash
 sudo systemctl status nginx
-sudo systemctl status php8.2-fpm
+sudo systemctl status php8.3-fpm
 sudo systemctl status mysql
 ```
 
@@ -359,7 +359,7 @@ Ejemplo:
 ```bash
 ln -sfn /var/www/app-services-ula/releases/<RELEASE_ANTERIOR> /var/www/app-services-ula/current
 sudo systemctl reload nginx
-sudo systemctl restart php8.2-fpm
+sudo systemctl restart php8.3-fpm
 ```
 
 Nota:

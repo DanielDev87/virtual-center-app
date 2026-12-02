@@ -4,7 +4,7 @@ Esta guia te permite levantar el proyecto en Windows de forma estable.
 
 ## 1) Requisitos
 
-- PHP 8.2 o superior
+- PHP 8.3 o superior
 - Composer
 - Node.js + npm
 - MySQL o MariaDB

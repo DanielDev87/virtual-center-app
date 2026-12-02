@@ -3,7 +3,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18841367.svg)](https://doi.org/10.5281/zenodo.18841367)
-[![Laravel 10](https://img.shields.io/badge/Laravel-10-FF2D20?style=flat&logo=laravel)](https://laravel.com)
+[![Laravel 13](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat&logo=laravel)](https://laravel.com)
 [![Bootstrap 5](https://img.shields.io/badge/Bootstrap-5-7952B3?style=flat&logo=bootstrap)](https://getbootstrap.com)
 
 ## Documentación Rápida
@@ -42,7 +42,7 @@ El sistema ha sido mejorado sustancialmente para incluir:
 
 ## 🛠️ Tecnologías Clave
 
--   **Backend:** Laravel 10 (PHP 8.1+)
+-   **Backend:** Laravel 13 (PHP 8.3+)
 -   **Frontend:** Bootstrap 5, JavaScript Vanilla, AJAX, Editor Rich Text
 -   **Base de Datos:** MySQL / MariaDB
 -   **Autenticación:** Laravel Sanctum
@@ -51,7 +51,7 @@ El sistema ha sido mejorado sustancialmente para incluir:
 
 ## Requisitos del Sistema 📦
 
-- PHP 8.1 o superior
+- PHP 8.3 o superior
 - Composer
 - Node.js y NPM
 - MySQL 5.7+ / MariaDB 10.3+

@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class TicketRelationsTest extends TestCase
 {
@@ -41,7 +42,7 @@ class TicketRelationsTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function active_mediators_returns_only_users_with_active_pivot_status()
     {
         $requester = $this->makeUser();
@@ -72,7 +73,7 @@ class TicketRelationsTest extends TestCase
         $this->assertSame($activeMediator->user_id, $mediators->first()->user_id);
     }
 
-    /** @test */
+    #[Test]
     public function active_mediators_returns_empty_when_all_assignments_are_removed()
     {
         $requester = $this->makeUser();
@@ -91,7 +92,7 @@ class TicketRelationsTest extends TestCase
         $this->assertCount(0, $ticket->activeMediators()->get());
     }
 
-    /** @test */
+    #[Test]
     public function active_mediators_includes_pivot_data()
     {
         $requester = $this->makeUser();

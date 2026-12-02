@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class CollaboratorsPublicTest extends TestCase
 {
@@ -13,7 +14,7 @@ class CollaboratorsPublicTest extends TestCase
 
     protected const PASSWORD_HASH = '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi';
 
-    /** @test */
+    #[Test]
     public function collaborators_public_page_is_accessible()
     {
         $response = $this->get(route('collaborators'));
@@ -21,7 +22,7 @@ class CollaboratorsPublicTest extends TestCase
         $response->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function collaborators_page_shows_only_active_collaborator_roles()
     {
         $contributorRole = UserRole::firstOrCreate(['role_name' => 'Contributor'], ['is_active' => true]);
@@ -59,7 +60,7 @@ class CollaboratorsPublicTest extends TestCase
         $response->assertDontSee('Active Requester');
     }
 
-    /** @test */
+    #[Test]
     public function collaborators_page_excludes_requester_roles_from_listing()
     {
         $requesterRole = UserRole::firstOrCreate(['role_name' => 'Requester'], ['is_active' => true]);

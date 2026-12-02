@@ -5,18 +5,19 @@ namespace Tests\Unit;
 use App\Models\AppSetting;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class AppSettingModelTest extends TestCase
 {
     use DatabaseTransactions;
 
-    /** @test */
+    #[Test]
     public function get_value_returns_default_when_setting_does_not_exist()
     {
         $this->assertSame('fallback', AppSetting::getValue('missing_key_for_test', 'fallback'));
     }
 
-    /** @test */
+    #[Test]
     public function get_value_returns_default_when_setting_value_is_empty_string()
     {
         AppSetting::create([
@@ -27,7 +28,7 @@ class AppSettingModelTest extends TestCase
         $this->assertSame('fallback', AppSetting::getValue('empty_value_key', 'fallback'));
     }
 
-    /** @test */
+    #[Test]
     public function set_value_creates_new_setting_when_key_is_missing()
     {
         AppSetting::setValue('unit_setting_key', 'first-value');
@@ -38,7 +39,7 @@ class AppSettingModelTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function set_value_updates_existing_setting_value()
     {
         AppSetting::create([

@@ -1,57 +1,49 @@
 <?php
 
-/*
-|--------------------------------------------------------------------------
-| Crear la Aplicación
-|--------------------------------------------------------------------------
-|
-| Lo primero que haremos es crear una nueva instancia de la aplicación Laravel,
-| que sirve como el "pegamento" para todos los componentes y actúa como el
-| contenedor IoC del sistema.
-|
-*/
+use App\Http\Middleware\CheckRole;
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Exceptions\PostTooLargeException;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
-$app = new Illuminate\Foundation\Application(
-    $_ENV['APP_BASE_PATH'] ?? dirname(__DIR__)
-);
+return Application::configure(basePath: dirname(__DIR__))
+    ->withRouting(
+        web: __DIR__.'/../routes/web.php',
+        api: __DIR__.'/../routes/api.php',
+        commands: __DIR__.'/../routes/console.php',
+    )
+    ->withMiddleware(function (Middleware $middleware): void {
+        // Limitar las rutas API con el limitador "api" (definido en AppServiceProvider).
+        $middleware->throttleApi();
 
-/*
-|--------------------------------------------------------------------------
-| Vincular Interfaces Importantes
-|--------------------------------------------------------------------------
-|
-| A continuación, necesitamos vincular algunas interfaces importantes en el
-| contenedor para poder resolverlas cuando sea necesario. Los kernels gestionan
-| las solicitudes entrantes desde la web y la CLI.
-|
-*/
+        // Redirecciones de los middlewares "auth" y "guest".
+        $middleware->redirectGuestsTo(fn () => route('login'));
+        $middleware->redirectUsersTo('/dashboard');
 
-$app->singleton(
-    Illuminate\Contracts\Http\Kernel::class,
-    App\Http\Kernel::class
-);
+        $middleware->alias([
+            'role' => CheckRole::class,
+        ]);
+    })
+    ->withExceptions(function (Exceptions $exceptions): void {
+        // Manejar subidas demasiado grandes (413) de forma amigable.
+        $exceptions->render(function (Throwable $e, Request $request) {
+            if (! ($e instanceof PostTooLargeException || ($e instanceof HttpExceptionInterface && $e->getStatusCode() === 413))) {
+                return null;
+            }
 
-$app->singleton(
-    Illuminate\Contracts\Console\Kernel::class,
-    App\Console\Kernel::class
-);
+            // Obtener un valor legible del límite configurado en php.ini
+            $maxSize = ini_get('upload_max_filesize') ?: 'desconocido';
+            $message = "El archivo es demasiado grande. Tamaño máximo permitido: {$maxSize}.";
 
-$app->singleton(
-    Illuminate\Contracts\Debug\ExceptionHandler::class,
-    App\Exceptions\Handler::class
-);
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'error' => 'file_too_large',
+                    'message' => $message,
+                ], 413);
+            }
 
-/*
-|--------------------------------------------------------------------------
-| Retornar la Aplicación
-|--------------------------------------------------------------------------
-|
-| Este script retorna la instancia de la aplicación. La instancia se entrega
-| al script llamante para separar la construcción de la aplicación de su
-| ejecución real y el envío de respuestas.
-|
-*/
-
-return $app;
-
-
+            return redirect()->back()->withInput()->with('error', $message);
+        });
+    })->create();

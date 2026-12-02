@@ -5,6 +5,7 @@ namespace Tests\Unit;
 use PHPUnit\Framework\TestCase;
 use App\Mail\TicketCreated;
 use App\Models\Ticket;
+use PHPUnit\Framework\Attributes\Test;
 
 class TicketCreatedMailableTest extends TestCase
 {
@@ -15,7 +16,7 @@ class TicketCreatedMailableTest extends TestCase
         return $ticket;
     }
 
-    /** @test */
+    #[Test]
     public function envelope_subject_contains_ticket_number(): void
     {
         $mailable = new TicketCreated($this->makeTicket('TKT-2024-001'));
@@ -24,7 +25,7 @@ class TicketCreatedMailableTest extends TestCase
         $this->assertStringContainsString('TKT-2024-001', $envelope->subject);
     }
 
-    /** @test */
+    #[Test]
     public function envelope_subject_contains_solicitud_recibida(): void
     {
         $mailable = new TicketCreated($this->makeTicket('TKT-999'));
@@ -33,7 +34,7 @@ class TicketCreatedMailableTest extends TestCase
         $this->assertStringContainsString('Solicitud Recibida', $envelope->subject);
     }
 
-    /** @test */
+    #[Test]
     public function content_uses_ticket_created_view(): void
     {
         $mailable = new TicketCreated($this->makeTicket());
@@ -42,7 +43,7 @@ class TicketCreatedMailableTest extends TestCase
         $this->assertSame('emails.ticket_created', $content->view);
     }
 
-    /** @test */
+    #[Test]
     public function attachments_are_empty(): void
     {
         $mailable = new TicketCreated($this->makeTicket());
@@ -50,7 +51,7 @@ class TicketCreatedMailableTest extends TestCase
         $this->assertSame([], $mailable->attachments());
     }
 
-    /** @test */
+    #[Test]
     public function ticket_property_is_set_on_mailable(): void
     {
         $ticket = $this->makeTicket('TKT-123');

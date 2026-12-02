@@ -8,6 +8,7 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class LocalEvidenceStorageServiceTest extends TestCase
 {
@@ -31,7 +32,7 @@ class LocalEvidenceStorageServiceTest extends TestCase
         parent::tearDown();
     }
 
-    /** @test */
+    #[Test]
     public function resolve_base_path_uses_default_when_setting_is_missing()
     {
         $service = new LocalEvidenceStorageService();
@@ -42,7 +43,7 @@ class LocalEvidenceStorageServiceTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function resolve_base_path_uses_configured_relative_path_from_base_path()
     {
         AppSetting::setValue('evidence_storage_root_path', 'storage/custom-evidence');
@@ -55,7 +56,7 @@ class LocalEvidenceStorageServiceTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function store_moves_file_and_returns_expected_paths()
     {
         $customRoot = storage_path('framework/testing/evidence-unit-' . uniqid());
@@ -72,7 +73,7 @@ class LocalEvidenceStorageServiceTest extends TestCase
         $this->assertFileExists($result['absolute_path']);
     }
 
-    /** @test */
+    #[Test]
     public function resolve_absolute_path_normalizes_directory_separators()
     {
         $customRoot = storage_path('framework/testing/evidence-unit-' . uniqid());

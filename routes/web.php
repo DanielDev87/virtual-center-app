@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CollaboratorsController;
 use App\Http\Controllers\ServiceManagementController;
+use App\Http\Controllers\TicketSuggestionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MonitorController;
 use App\Http\Controllers\AuthController;
@@ -14,7 +15,7 @@ use App\Http\Controllers\AuthController;
 |--------------------------------------------------------------------------
 |
 | Aquí puede registrar las rutas web de la aplicación. Estas rutas son
-| cargadas por el RouteServiceProvider y todas se asignarán al grupo de
+| cargadas desde bootstrap/app.php y todas se asignarán al grupo de
 | middleware "web".
 |
 */
@@ -47,6 +48,8 @@ Route::prefix('service-management')->name('service-management.')->group(function
     Route::post('/track-ticket/message', [ServiceManagementController::class, 'postPublicMessage'])->name('trackMessage');
     Route::post('/track-ticket/rate', [ServiceManagementController::class, 'ratePublic'])->name('ratePublic');
     Route::post('/check-requester', [ServiceManagementController::class, 'checkRequester'])->name('checkRequester');
+    // HU-049: sugerencias de tickets posiblemente duplicados (formulario de solicitud)
+    Route::get('/similar', [TicketSuggestionController::class, 'similar'])->middleware('throttle:60,1')->name('similar');
 });
 
 // Rutas protegidas por autenticación

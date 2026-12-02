@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class MonitorReportsTest extends TestCase
 {
@@ -65,7 +66,7 @@ class MonitorReportsTest extends TestCase
     //  Panel Monitor — acceso por rol
     // =========================================================================
 
-    /** @test */
+    #[Test]
     public function monitor_user_can_access_monitor_panel()
     {
         $response = $this->actingAs($this->monitor)
@@ -74,7 +75,7 @@ class MonitorReportsTest extends TestCase
         $response->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_access_monitor_panel()
     {
         $response = $this->actingAs($this->admin)
@@ -83,7 +84,7 @@ class MonitorReportsTest extends TestCase
         $response->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_cannot_access_monitor_panel()
     {
         $response = $this->actingAs($this->contributor)
@@ -92,7 +93,7 @@ class MonitorReportsTest extends TestCase
         $response->assertStatus(403);
     }
 
-    /** @test */
+    #[Test]
     public function requester_cannot_access_monitor_panel()
     {
         $response = $this->actingAs($this->requester)
@@ -101,7 +102,7 @@ class MonitorReportsTest extends TestCase
         $response->assertStatus(403);
     }
 
-    /** @test */
+    #[Test]
     public function unauthenticated_user_is_redirected_from_monitor_panel()
     {
         $response = $this->get(route('monitor.index'));
@@ -113,7 +114,7 @@ class MonitorReportsTest extends TestCase
     //  Monitor — sub-secciones
     // =========================================================================
 
-    /** @test */
+    #[Test]
     public function monitor_user_can_access_monitor_reports_section()
     {
         $response = $this->actingAs($this->monitor)
@@ -122,7 +123,7 @@ class MonitorReportsTest extends TestCase
         $response->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function monitor_user_can_access_monitor_analytics_section()
     {
         $response = $this->actingAs($this->monitor)
@@ -135,7 +136,7 @@ class MonitorReportsTest extends TestCase
     //  Monitor — solo lectura (no puede hacer POST)
     // =========================================================================
 
-    /** @test */
+    #[Test]
     public function monitor_user_is_blocked_from_post_actions_on_admin_routes()
     {
         // El middleware CheckRole bloquea al Monitor en métodos no-GET
@@ -154,7 +155,7 @@ class MonitorReportsTest extends TestCase
     //  Reportes Admin — acceso por rol
     // =========================================================================
 
-    /** @test */
+    #[Test]
     public function admin_can_access_reports_dashboard()
     {
         $response = $this->actingAs($this->admin)
@@ -163,7 +164,7 @@ class MonitorReportsTest extends TestCase
         $response->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function monitor_can_access_reports_dashboard()
     {
         $response = $this->actingAs($this->monitor)
@@ -172,7 +173,7 @@ class MonitorReportsTest extends TestCase
         $response->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_cannot_access_reports_dashboard()
     {
         $response = $this->actingAs($this->contributor)
@@ -185,7 +186,7 @@ class MonitorReportsTest extends TestCase
     //  Reportes Admin — regla de negocio: requiere al menos un filtro
     // =========================================================================
 
-    /** @test */
+    #[Test]
     public function tickets_report_without_filters_redirects_with_error()
     {
         $response = $this->actingAs($this->admin)
@@ -195,7 +196,7 @@ class MonitorReportsTest extends TestCase
         $response->assertSessionHas('error');
     }
 
-    /** @test */
+    #[Test]
     public function collaborators_report_without_filters_redirects_with_error()
     {
         $response = $this->actingAs($this->admin)
@@ -205,7 +206,7 @@ class MonitorReportsTest extends TestCase
         $response->assertSessionHas('error');
     }
 
-    /** @test */
+    #[Test]
     public function progress_report_without_filters_redirects_with_error()
     {
         $response = $this->actingAs($this->admin)
@@ -215,7 +216,7 @@ class MonitorReportsTest extends TestCase
         $response->assertSessionHas('error');
     }
 
-    /** @test */
+    #[Test]
     public function tickets_report_with_status_filter_returns_response()
     {
         // Crear un ticket para que el reporte tenga datos

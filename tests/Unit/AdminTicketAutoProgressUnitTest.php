@@ -5,6 +5,7 @@ namespace Tests\Unit;
 use App\Http\Controllers\AdminTicketController;
 use Illuminate\Support\Collection;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class AdminTicketAutoProgressUnitTest extends TestCase
 {
@@ -27,7 +28,7 @@ class AdminTicketAutoProgressUnitTest extends TestCase
         return (object) ['sprints' => $sprints];
     }
 
-    /** @test */
+    #[Test]
     public function compute_auto_progress_returns_zero_when_no_tasks_exist()
     {
         $controller = new AdminTicketController();
@@ -38,7 +39,7 @@ class AdminTicketAutoProgressUnitTest extends TestCase
         $this->assertSame(0, $result);
     }
 
-    /** @test */
+    #[Test]
     public function compute_auto_progress_returns_expected_percentage_for_mixed_tasks()
     {
         $controller = new AdminTicketController();
@@ -52,7 +53,7 @@ class AdminTicketAutoProgressUnitTest extends TestCase
         $this->assertSame(50, $result);
     }
 
-    /** @test */
+    #[Test]
     public function compute_auto_progress_rounds_result_to_nearest_integer()
     {
         $controller = new AdminTicketController();

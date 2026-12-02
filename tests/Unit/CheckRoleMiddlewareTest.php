@@ -9,6 +9,7 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class CheckRoleMiddlewareTest extends TestCase
 {
@@ -29,7 +30,7 @@ class CheckRoleMiddlewareTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function unauthenticated_user_is_redirected_to_login()
     {
         $middleware = new CheckRole();
@@ -41,7 +42,7 @@ class CheckRoleMiddlewareTest extends TestCase
         $this->assertStringContainsString('/login', $response->headers->get('Location'));
     }
 
-    /** @test */
+    #[Test]
     public function allowed_role_passes_through_middleware()
     {
         $admin = $this->makeUser('Admin');
@@ -56,7 +57,7 @@ class CheckRoleMiddlewareTest extends TestCase
         $this->assertSame('ok', $response->getContent());
     }
 
-    /** @test */
+    #[Test]
     public function disallowed_non_monitor_role_throws_403()
     {
         $requester = $this->makeUser('Requester');
@@ -73,7 +74,7 @@ class CheckRoleMiddlewareTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function monitor_get_request_can_observe_even_if_role_not_in_allowed_list()
     {
         $monitor = $this->makeUser('Monitor');
@@ -87,7 +88,7 @@ class CheckRoleMiddlewareTest extends TestCase
         $this->assertSame(200, $response->getStatusCode());
     }
 
-    /** @test */
+    #[Test]
     public function monitor_post_request_is_blocked_with_redirect_and_error()
     {
         $monitor = $this->makeUser('Monitor');
@@ -102,7 +103,7 @@ class CheckRoleMiddlewareTest extends TestCase
         $this->assertStringContainsString('/', $response->headers->get('Location'));
     }
 
-    /** @test */
+    #[Test]
     public function monitor_cannot_access_dashboard_route_even_with_get()
     {
         $monitor = $this->makeUser('Monitor');
@@ -119,7 +120,7 @@ class CheckRoleMiddlewareTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function authenticated_user_with_null_role_is_rejected_with_403()
     {
         // Create a real user then override the loaded role relation to null

@@ -4,6 +4,7 @@ namespace Tests\Unit;
 
 use App\Http\Controllers\ServiceManagementController;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class ServiceManagementControllerSecurityUnitTest extends TestCase
 {
@@ -16,7 +17,7 @@ class ServiceManagementControllerSecurityUnitTest extends TestCase
         return $targetMethod->invokeArgs($instance, $args);
     }
 
-    /** @test */
+    #[Test]
     public function sanitize_rich_text_removes_unsafe_content_but_keeps_allowed_tags()
     {
         $controller = new ServiceManagementController();
@@ -33,7 +34,7 @@ class ServiceManagementControllerSecurityUnitTest extends TestCase
         $this->assertStringContainsString('<strong>Mundo</strong>', $sanitized);
     }
 
-    /** @test */
+    #[Test]
     public function decode_embedded_image_data_uri_returns_expected_payload_for_supported_mime()
     {
         $controller = new ServiceManagementController();
@@ -51,7 +52,7 @@ class ServiceManagementControllerSecurityUnitTest extends TestCase
         $this->assertSame('abc', $decoded['binary']);
     }
 
-    /** @test */
+    #[Test]
     public function decode_embedded_image_data_uri_rejects_invalid_or_unsupported_sources()
     {
         $controller = new ServiceManagementController();
@@ -63,7 +64,7 @@ class ServiceManagementControllerSecurityUnitTest extends TestCase
         $this->assertNull($unsupportedMime);
     }
 
-    /** @test */
+    #[Test]
     public function is_safe_image_source_accepts_only_relative_or_http_sources()
     {
         $controller = new ServiceManagementController();
