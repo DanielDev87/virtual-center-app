@@ -78,6 +78,7 @@ class TechnicalBrandingSettingsControllerUnitTest extends TestCase
             'format' => 'app-branding-v1',
             'settings' => [
                 'branding_app_name' => 'Nombre Nuevo',
+                'branding_institution_name' => 'Institucion Nueva',
                 'branding_short_name' => 'NN',
                 'branding_logo_path' => 'img/logo.png',
                 'branding_footer_logo_path' => 'img/footer.png',
@@ -100,6 +101,7 @@ class TechnicalBrandingSettingsControllerUnitTest extends TestCase
 
         $this->assertSame(302, $response->getStatusCode());
         $this->assertSame('Nombre Nuevo', AppSetting::getValue('branding_app_name'));
+        $this->assertSame('Institucion Nueva', AppSetting::getValue('branding_institution_name'));
         $this->assertSame('#112233', AppSetting::getValue('branding_primary_color'));
         $this->assertSame('Mesa de Ayuda ULA', AppSetting::getValue('mail_from_name'));
         $this->assertSame('no-reply@ula.edu', AppSetting::getValue('mail_from_address'));

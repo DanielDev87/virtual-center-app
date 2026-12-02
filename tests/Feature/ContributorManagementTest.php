@@ -294,7 +294,7 @@ class ContributorManagementTest extends TestCase
     }
 
     #[Test]
-    public function contributor_can_self_assign_ticket_already_assigned_to_another_contributor()
+    public function contributor_cannot_self_assign_ticket_already_attended_by_another_contributor()
     {
         $ticket = Ticket::create([
             'title' => 'Ticket compartido tópico ' . uniqid(),
@@ -318,10 +318,14 @@ class ContributorManagementTest extends TestCase
             'assigned_at' => now(),
         ]);
 
+        // Si otro colaborador ya atiende el ticket, se debe usar el flujo de "solicitar unirse".
+        $queueUrl = route('contributors.dashboard');
         $response = $this->actingAs($this->contributorB)
+            ->from($queueUrl)
             ->post(route('contributors.topic-tickets.self-assign', $ticket->ticket_id));
 
-        $response->assertRedirect(route('contributors.tickets.show', $ticket->ticket_id));
+        $response->assertRedirect($queueUrl);
+        $response->assertSessionHasErrors('ticket');
 
         $this->assertDatabaseHas('ticket_assignments', [
             'ticket_id' => $ticket->ticket_id,
@@ -329,10 +333,9 @@ class ContributorManagementTest extends TestCase
             'status' => 'active',
         ]);
 
-        $this->assertDatabaseHas('ticket_assignments', [
+        $this->assertDatabaseMissing('ticket_assignments', [
             'ticket_id' => $ticket->ticket_id,
             'user_id' => $this->contributorB->user_id,
-            'status' => 'active',
         ]);
     }
 
