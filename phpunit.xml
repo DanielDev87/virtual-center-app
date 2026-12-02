@@ -11,6 +11,7 @@
   <php>
     <env name="APP_ENV" value="testing"/>
     <env name="BCRYPT_ROUNDS" value="4"/>
+    <env name="DB_DATABASE" value="virtual_center_test"/>
     <env name="CACHE_DRIVER" value="array"/>
     <!-- Using MySQL with Transactions -->
     <!-- Variables taken from .env by default if not overridden here -->
