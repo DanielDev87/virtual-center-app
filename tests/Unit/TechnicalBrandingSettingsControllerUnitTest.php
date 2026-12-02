@@ -111,6 +111,60 @@ class TechnicalBrandingSettingsControllerUnitTest extends TestCase
         $this->assertNull(AppSetting::where('setting_key', 'unexpected_key')->value('setting_value'));
     }
 
+    private function legacyBrandingPayload(): string
+    {
+        // Formato exportado antes de HU-055: sin branding_institution_name.
+        return json_encode([
+            'format' => 'app-branding-v1',
+            'settings' => [
+                'branding_app_name' => 'Nombre Legado',
+                'branding_short_name' => 'NL',
+                'branding_logo_path' => 'img/logo.png',
+                'branding_footer_logo_path' => 'img/footer.png',
+                'branding_favicon_path' => 'img/favicon.png',
+                'branding_primary_color' => '#112233',
+                'branding_secondary_color' => '#445566',
+                'mail_from_name' => 'Mesa de Ayuda',
+                'mail_from_address' => 'no-reply@ula.edu',
+                'mail_smtp_host' => 'smtp.office365.com',
+                'mail_smtp_port' => '587',
+                'mail_smtp_encryption' => 'tls',
+            ],
+        ]);
+    }
+
+    private function importPayload(string $payload)
+    {
+        $file = UploadedFile::fake()->createWithContent('branding-legacy.json', $payload);
+        $request = Request::create('/technical/branding-settings/import', 'POST', [], [], ['branding_file' => $file]);
+
+        return (new TechnicalBrandingSettingsController())->import($request);
+    }
+
+    #[Test]
+    public function import_of_legacy_file_keeps_current_institution_name()
+    {
+        AppSetting::setValue('branding_institution_name', 'Institucion Actual');
+
+        $response = $this->importPayload($this->legacyBrandingPayload());
+
+        $this->assertSame(302, $response->getStatusCode());
+        $this->assertSame('Nombre Legado', AppSetting::getValue('branding_app_name'));
+        $this->assertSame('Institucion Actual', AppSetting::getValue('branding_institution_name'));
+    }
+
+    #[Test]
+    public function import_of_legacy_file_uses_default_institution_name_when_none_is_stored()
+    {
+        AppSetting::where('setting_key', 'branding_institution_name')->delete();
+
+        $response = $this->importPayload($this->legacyBrandingPayload());
+
+        $this->assertSame(302, $response->getStatusCode());
+        $this->assertSame('Nombre Legado', AppSetting::getValue('branding_app_name'));
+        $this->assertSame('Mesa de Servicio', AppSetting::getValue('branding_institution_name'));
+    }
+
     #[Test]
     public function store_branding_image_returns_storage_public_path()
     {
