@@ -11,6 +11,7 @@ use Mockery;
 use ReflectionClass;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class CustomObjectStorageServiceTest extends TestCase
 {
@@ -22,7 +23,7 @@ class CustomObjectStorageServiceTest extends TestCase
         parent::tearDown();
     }
 
-    /** @test */
+    #[Test]
     public function is_configured_returns_false_when_required_settings_are_missing()
     {
         AppSetting::setValue('custom_storage_bucket', '');
@@ -35,7 +36,7 @@ class CustomObjectStorageServiceTest extends TestCase
         $this->assertFalse($service->isConfigured());
     }
 
-    /** @test */
+    #[Test]
     public function is_configured_returns_true_when_required_settings_exist()
     {
         AppSetting::setValue('custom_storage_bucket', 'bucket-test');
@@ -48,7 +49,7 @@ class CustomObjectStorageServiceTest extends TestCase
         $this->assertTrue($service->isConfigured());
     }
 
-    /** @test */
+    #[Test]
     public function upload_evidence_returns_null_when_service_is_not_configured()
     {
         AppSetting::setValue('custom_storage_bucket', '');
@@ -61,7 +62,7 @@ class CustomObjectStorageServiceTest extends TestCase
         $this->assertNull($result);
     }
 
-    /** @test */
+    #[Test]
     public function build_disk_uses_expected_s3_configuration_values()
     {
         AppSetting::setValue('custom_storage_bucket', 'bucket-one');
@@ -100,7 +101,7 @@ class CustomObjectStorageServiceTest extends TestCase
         $this->assertFalse($capturedConfig['throw']);
     }
 
-    /** @test */
+    #[Test]
     public function upload_evidence_returns_payload_with_public_url_when_upload_succeeds()
     {
         AppSetting::setValue('custom_storage_bucket', 'bucket-one');
@@ -138,7 +139,7 @@ class CustomObjectStorageServiceTest extends TestCase
         $this->assertSame('https://cdn.test.local/fake-file.pdf', $result['url']);
     }
 
-    /** @test */
+    #[Test]
     public function upload_evidence_returns_null_when_disk_put_fails()
     {
         AppSetting::setValue('custom_storage_bucket', 'bucket-one');
@@ -159,7 +160,7 @@ class CustomObjectStorageServiceTest extends TestCase
         $this->assertNull($result);
     }
 
-    /** @test */
+    #[Test]
     public function download_returns_null_when_file_does_not_exist()
     {
         $service = new CustomObjectStorageService();
@@ -174,7 +175,7 @@ class CustomObjectStorageServiceTest extends TestCase
         $this->assertNull($result);
     }
 
-    /** @test */
+    #[Test]
     public function download_returns_null_when_stream_cannot_be_opened()
     {
         $service = new CustomObjectStorageService();
@@ -190,7 +191,7 @@ class CustomObjectStorageServiceTest extends TestCase
         $this->assertNull($result);
     }
 
-    /** @test */
+    #[Test]
     public function download_returns_streamed_response_when_file_exists()
     {
         $service = new CustomObjectStorageService();

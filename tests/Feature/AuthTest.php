@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class AuthTest extends TestCase
 {
@@ -50,7 +51,7 @@ class AuthTest extends TestCase
     //  1. Página de login pública
     // -----------------------------------------------------------------------
 
-    /** @test */
+    #[Test]
     public function login_page_is_publicly_accessible()
     {
         $response = $this->get(route('login'));
@@ -62,7 +63,7 @@ class AuthTest extends TestCase
     //  2. Login con credenciales incorrectas
     // -----------------------------------------------------------------------
 
-    /** @test */
+    #[Test]
     public function login_fails_with_wrong_password()
     {
         $user = $this->makeUser($this->requesterRole);
@@ -76,7 +77,7 @@ class AuthTest extends TestCase
         $this->assertGuest();
     }
 
-    /** @test */
+    #[Test]
     public function login_fails_with_nonexistent_email()
     {
         $response = $this->post('/login', [
@@ -88,7 +89,7 @@ class AuthTest extends TestCase
         $this->assertGuest();
     }
 
-    /** @test */
+    #[Test]
     public function login_fails_when_required_fields_are_missing()
     {
         $response = $this->post('/login', []);
@@ -101,7 +102,7 @@ class AuthTest extends TestCase
     //  3. Cuenta inactiva
     // -----------------------------------------------------------------------
 
-    /** @test */
+    #[Test]
     public function inactive_user_cannot_login()
     {
         $inactiveUser = $this->makeUser($this->requesterRole, false);
@@ -119,7 +120,7 @@ class AuthTest extends TestCase
     //  4. Redirección por rol tras login exitoso
     // -----------------------------------------------------------------------
 
-    /** @test */
+    #[Test]
     public function admin_is_redirected_to_admin_tickets_after_login()
     {
         $admin = $this->makeUser($this->adminRole);
@@ -133,7 +134,7 @@ class AuthTest extends TestCase
         $this->assertAuthenticatedAs($admin);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_is_redirected_to_contributor_dashboard_after_login()
     {
         $contributor = $this->makeUser($this->contributorRole);
@@ -147,7 +148,7 @@ class AuthTest extends TestCase
         $this->assertAuthenticatedAs($contributor);
     }
 
-    /** @test */
+    #[Test]
     public function monitor_is_redirected_to_monitor_panel_after_login()
     {
         $monitor = $this->makeUser($this->monitorRole);
@@ -161,7 +162,7 @@ class AuthTest extends TestCase
         $this->assertAuthenticatedAs($monitor);
     }
 
-    /** @test */
+    #[Test]
     public function requester_is_redirected_to_service_management_after_login()
     {
         $requester = $this->makeUser($this->requesterRole);
@@ -179,7 +180,7 @@ class AuthTest extends TestCase
     //  5. Logout
     // -----------------------------------------------------------------------
 
-    /** @test */
+    #[Test]
     public function authenticated_user_can_logout()
     {
         $user = $this->makeUser($this->requesterRole);
@@ -194,7 +195,7 @@ class AuthTest extends TestCase
     //  6. Protección de rutas (usuario no autenticado)
     // -----------------------------------------------------------------------
 
-    /** @test */
+    #[Test]
     public function unauthenticated_user_is_redirected_to_login_when_accessing_dashboard()
     {
         $response = $this->get(route('dashboard'));
@@ -202,7 +203,7 @@ class AuthTest extends TestCase
         $response->assertRedirect(route('login'));
     }
 
-    /** @test */
+    #[Test]
     public function unauthenticated_user_is_redirected_to_login_when_accessing_contributor_area()
     {
         $response = $this->get(route('contributors.dashboard'));
@@ -210,7 +211,7 @@ class AuthTest extends TestCase
         $response->assertRedirect(route('login'));
     }
 
-    /** @test */
+    #[Test]
     public function unauthenticated_user_is_redirected_to_login_when_accessing_monitor_area()
     {
         $response = $this->get(route('monitor.index'));
@@ -222,7 +223,7 @@ class AuthTest extends TestCase
     //  7. Control de acceso por rol (usuario autenticado con rol incorrecto)
     // -----------------------------------------------------------------------
 
-    /** @test */
+    #[Test]
     public function requester_cannot_access_admin_routes()
     {
         $requester = $this->makeUser($this->requesterRole);
@@ -232,7 +233,7 @@ class AuthTest extends TestCase
         $response->assertStatus(403);
     }
 
-    /** @test */
+    #[Test]
     public function requester_cannot_access_contributor_dashboard()
     {
         $requester = $this->makeUser($this->requesterRole);
@@ -242,7 +243,7 @@ class AuthTest extends TestCase
         $response->assertStatus(403);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_cannot_access_admin_routes()
     {
         $contributor = $this->makeUser($this->contributorRole);

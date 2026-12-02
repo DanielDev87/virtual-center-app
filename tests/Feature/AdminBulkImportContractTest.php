@@ -6,10 +6,11 @@ use App\Http\Controllers\Admin\AdminBulkImportController;
 use Illuminate\Support\Facades\Schema;
 use ReflectionClass;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class AdminBulkImportContractTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function bulk_import_entity_headers_match_database_schema_or_allowed_lookup_fields()
     {
         $definitions = $this->getEntityDefinitions();

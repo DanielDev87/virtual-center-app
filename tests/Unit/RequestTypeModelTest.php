@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class RequestTypeModelTest extends TestCase
 {
@@ -28,7 +29,7 @@ class RequestTypeModelTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function gestor_relationship_returns_expected_user()
     {
         $contributor = $this->makeUser('Contributor');
@@ -43,7 +44,7 @@ class RequestTypeModelTest extends TestCase
         $this->assertSame($contributor->user_id, $type->gestor->user_id);
     }
 
-    /** @test */
+    #[Test]
     public function tickets_relationship_returns_tickets_linked_to_request_type()
     {
         $requester = $this->makeUser('Requester');
@@ -71,7 +72,7 @@ class RequestTypeModelTest extends TestCase
         $this->assertContains($ticket->ticket_id, $ticketIds);
     }
 
-    /** @test */
+    #[Test]
     public function is_active_is_cast_to_boolean()
     {
         $type = RequestType::create([

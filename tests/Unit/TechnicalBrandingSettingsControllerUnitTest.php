@@ -10,6 +10,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use ReflectionClass;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class TechnicalBrandingSettingsControllerUnitTest extends TestCase
 {
@@ -24,7 +25,7 @@ class TechnicalBrandingSettingsControllerUnitTest extends TestCase
         return $targetMethod->invokeArgs($instance, $args);
     }
 
-    /** @test */
+    #[Test]
     public function rules_include_expected_branding_constraints()
     {
         $controller = new TechnicalBrandingSettingsController();
@@ -41,7 +42,7 @@ class TechnicalBrandingSettingsControllerUnitTest extends TestCase
         $this->assertArrayHasKey('mail_smtp_encryption', $rules);
     }
 
-    /** @test */
+    #[Test]
     public function file_rules_include_expected_upload_constraints()
     {
         $controller = new TechnicalBrandingSettingsController();
@@ -53,7 +54,7 @@ class TechnicalBrandingSettingsControllerUnitTest extends TestCase
         $this->assertArrayHasKey('branding_favicon_file', $rules);
     }
 
-    /** @test */
+    #[Test]
     public function import_returns_error_when_json_format_is_invalid()
     {
         $controller = new TechnicalBrandingSettingsController();
@@ -68,7 +69,7 @@ class TechnicalBrandingSettingsControllerUnitTest extends TestCase
         $this->assertStringContainsString('formato de branding valido', session('error'));
     }
 
-    /** @test */
+    #[Test]
     public function import_persists_only_allowed_settings_from_valid_payload()
     {
         $controller = new TechnicalBrandingSettingsController();
@@ -108,7 +109,7 @@ class TechnicalBrandingSettingsControllerUnitTest extends TestCase
         $this->assertNull(AppSetting::where('setting_key', 'unexpected_key')->value('setting_value'));
     }
 
-    /** @test */
+    #[Test]
     public function store_branding_image_returns_storage_public_path()
     {
         Storage::fake('public');

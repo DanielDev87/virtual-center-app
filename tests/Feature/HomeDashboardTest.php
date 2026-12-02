@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class HomeDashboardTest extends TestCase
 {
@@ -68,7 +69,7 @@ class HomeDashboardTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function home_page_is_accessible_publicly()
     {
         $response = $this->get(route('home'));
@@ -76,7 +77,7 @@ class HomeDashboardTest extends TestCase
         $response->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function radio_station_endpoint_is_not_accessible()
     {
         $response = $this->get('/radio-station');
@@ -84,7 +85,7 @@ class HomeDashboardTest extends TestCase
         $response->assertStatus(404);
     }
 
-    /** @test */
+    #[Test]
     public function ajax_search_returns_only_active_projects_matching_query()
     {
         $matching = $this->makeProject('Proyecto Alpha', true);
@@ -99,7 +100,7 @@ class HomeDashboardTest extends TestCase
             ->assertJsonMissing(['project_name' => 'Proyecto Alpha Inactivo']);
     }
 
-    /** @test */
+    #[Test]
     public function ajax_project_details_returns_requested_project()
     {
         $project = $this->makeProject('Proyecto Detalle', true);
@@ -113,7 +114,7 @@ class HomeDashboardTest extends TestCase
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function ajax_project_details_returns_404_for_unknown_project()
     {
         $response = $this->get(route('ajax.project-details', 99999999));
@@ -121,7 +122,7 @@ class HomeDashboardTest extends TestCase
         $response->assertStatus(404);
     }
 
-    /** @test */
+    #[Test]
     public function ajax_send_status_updates_project_status_and_notes()
     {
         $project = $this->makeProject('Proyecto Estado', true);
@@ -142,7 +143,7 @@ class HomeDashboardTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function ajax_send_status_validates_required_fields()
     {
         $response = $this->postJson(route('ajax.send-status'), []);
@@ -151,7 +152,7 @@ class HomeDashboardTest extends TestCase
             ->assertJsonValidationErrors(['project_id', 'status']);
     }
 
-    /** @test */
+    #[Test]
     public function ajax_theme_endpoint_accepts_valid_theme_and_persists_in_session()
     {
         $response = $this->postJson(route('ajax.theme'), [
@@ -164,7 +165,7 @@ class HomeDashboardTest extends TestCase
         $this->assertSame('dark', session('theme'));
     }
 
-    /** @test */
+    #[Test]
     public function ajax_theme_endpoint_rejects_invalid_theme()
     {
         $response = $this->postJson(route('ajax.theme'), [
@@ -175,7 +176,7 @@ class HomeDashboardTest extends TestCase
             ->assertJsonValidationErrors(['theme']);
     }
 
-    /** @test */
+    #[Test]
     public function dashboard_is_accessible_to_admin()
     {
         $response = $this->actingAs($this->admin)
@@ -184,7 +185,7 @@ class HomeDashboardTest extends TestCase
         $response->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function dashboard_is_forbidden_for_non_admin_authenticated_user()
     {
         $response = $this->actingAs($this->contributor)
@@ -193,7 +194,7 @@ class HomeDashboardTest extends TestCase
         $response->assertStatus(403);
     }
 
-    /** @test */
+    #[Test]
     public function dashboard_redirects_unauthenticated_user_to_login()
     {
         $response = $this->get(route('dashboard'));

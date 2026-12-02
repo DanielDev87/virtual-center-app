@@ -7,6 +7,7 @@ use App\Models\UserRole;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class ProfileManagementTest extends TestCase
 {
@@ -40,7 +41,7 @@ class ProfileManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function authenticated_user_can_access_profile_edit_page()
     {
         $response = $this->actingAs($this->user)
@@ -49,7 +50,7 @@ class ProfileManagementTest extends TestCase
         $response->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function unauthenticated_user_is_redirected_from_profile_edit_page()
     {
         $response = $this->get(route('profile.edit'));
@@ -57,7 +58,7 @@ class ProfileManagementTest extends TestCase
         $response->assertRedirect(route('login'));
     }
 
-    /** @test */
+    #[Test]
     public function user_can_update_basic_profile_information()
     {
         $response = $this->actingAs($this->user)
@@ -80,7 +81,7 @@ class ProfileManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function user_cannot_update_profile_with_existing_email_of_another_user()
     {
         $response = $this->actingAs($this->user)
@@ -94,7 +95,7 @@ class ProfileManagementTest extends TestCase
         $response->assertSessionHasErrors('user_email');
     }
 
-    /** @test */
+    #[Test]
     public function user_can_change_password_with_correct_current_password()
     {
         $response = $this->actingAs($this->user)
@@ -112,7 +113,7 @@ class ProfileManagementTest extends TestCase
         $this->assertTrue(Hash::check('newpass123', $this->user->fresh()->password));
     }
 
-    /** @test */
+    #[Test]
     public function user_cannot_change_password_with_wrong_current_password()
     {
         $oldHash = $this->user->password;
@@ -133,7 +134,7 @@ class ProfileManagementTest extends TestCase
         $this->assertSame($oldHash, $this->user->fresh()->password);
     }
 
-    /** @test */
+    #[Test]
     public function current_password_is_required_when_new_password_is_sent()
     {
         $response = $this->actingAs($this->user)
@@ -149,7 +150,7 @@ class ProfileManagementTest extends TestCase
         $response->assertSessionHasErrors('current_password');
     }
 
-    /** @test */
+    #[Test]
     public function user_can_delete_avatar_reference()
     {
         $this->user->update(['user_avatar' => 'avatars/non-existing-file.png']);

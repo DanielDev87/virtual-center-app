@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class ServiceManagementTest extends TestCase
 {
@@ -96,7 +97,7 @@ class ServiceManagementTest extends TestCase
         ], $overrides);
     }
 
-    /** @test */
+    #[Test]
     public function guest_can_open_service_request_form()
     {
         $response = $this->get(route('service-management.create'));
@@ -104,7 +105,7 @@ class ServiceManagementTest extends TestCase
         $response->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function blocked_topic_incident_prevents_new_ticket_creation()
     {
         $this->requestType->update([
@@ -125,7 +126,7 @@ class ServiceManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function guest_can_create_ticket_and_requester_by_document_number()
     {
         Mail::fake();
@@ -154,7 +155,7 @@ class ServiceManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function guest_cannot_create_ticket_without_accepting_policy()
     {
         $response = $this->from(route('service-management.create'))
@@ -166,7 +167,7 @@ class ServiceManagementTest extends TestCase
         $response->assertSessionHasErrors('policy_accepted');
     }
 
-    /** @test */
+    #[Test]
     public function guest_cannot_create_ticket_with_invalid_email_format()
     {
         $response = $this->from(route('service-management.create'))
@@ -178,7 +179,7 @@ class ServiceManagementTest extends TestCase
         $response->assertSessionHasErrors('requester_email');
     }
 
-    /** @test */
+    #[Test]
     public function guest_cannot_create_ticket_with_invalid_priority_value()
     {
         $response = $this->from(route('service-management.create'))
@@ -190,7 +191,7 @@ class ServiceManagementTest extends TestCase
         $response->assertSessionHasErrors('priority');
     }
 
-    /** @test */
+    #[Test]
     public function authenticated_requester_can_create_ticket_without_guest_only_fields()
     {
         Mail::fake();
@@ -214,7 +215,7 @@ class ServiceManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function authenticated_requester_cannot_create_high_priority_ticket_without_justification()
     {
         Mail::fake();
@@ -238,7 +239,7 @@ class ServiceManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function guest_cannot_create_urgent_ticket_with_non_meaningful_justification()
     {
         Mail::fake();
@@ -258,7 +259,7 @@ class ServiceManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function guest_topic_with_regional_assignment_requires_institution_and_assigns_configured_responsible()
     {
         if (!Schema::hasTable('request_type_regional_assignments')) {
@@ -315,7 +316,7 @@ class ServiceManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function check_requester_returns_exists_true_for_known_document()
     {
         $response = $this->post(route('service-management.checkRequester'), [
@@ -332,7 +333,7 @@ class ServiceManagementTest extends TestCase
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function check_requester_reports_pending_ratings_when_completed_tickets_are_unrated()
     {
         $ticket = $this->makeTicketFor($this->requester, 3);
@@ -351,7 +352,7 @@ class ServiceManagementTest extends TestCase
         $this->assertNotEmpty($response->json('pending_tickets'));
     }
 
-    /** @test */
+    #[Test]
     public function public_track_search_returns_view_for_existing_ticket_number()
     {
         $ticket = $this->makeTicketFor($this->requester);
@@ -367,7 +368,7 @@ class ServiceManagementTest extends TestCase
         $response->assertViewHas('ticket');
     }
 
-    /** @test */
+    #[Test]
     public function authenticated_requester_can_view_own_ticket()
     {
         $ticket = $this->makeTicketFor($this->requester);
@@ -378,7 +379,7 @@ class ServiceManagementTest extends TestCase
         $response->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function requester_cannot_view_ticket_of_another_user()
     {
         $ticket = $this->makeTicketFor($this->otherRequester);
@@ -389,7 +390,7 @@ class ServiceManagementTest extends TestCase
         $response->assertStatus(404);
     }
 
-    /** @test */
+    #[Test]
     public function requester_can_rate_completed_ticket()
     {
         Mail::fake();
@@ -412,7 +413,7 @@ class ServiceManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function requester_must_add_comment_when_rating_is_below_five_stars()
     {
         Mail::fake();
@@ -435,7 +436,7 @@ class ServiceManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function requester_cannot_rate_below_five_with_non_meaningful_comment()
     {
         Mail::fake();
@@ -458,7 +459,7 @@ class ServiceManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function requester_cannot_rate_non_completed_ticket()
     {
         Mail::fake();
@@ -480,7 +481,7 @@ class ServiceManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function public_requester_must_add_comment_when_rating_is_below_five_stars()
     {
         Mail::fake();
@@ -509,7 +510,7 @@ class ServiceManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function public_requester_cannot_rate_below_five_with_non_meaningful_comment()
     {
         Mail::fake();
@@ -538,7 +539,7 @@ class ServiceManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function authenticated_requester_cannot_create_new_ticket_when_has_completed_ticket_pending_rating()
     {
         Mail::fake();
@@ -563,7 +564,7 @@ class ServiceManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function authenticated_requester_cannot_create_new_ticket_when_completed_ticket_has_zero_rating()
     {
         Mail::fake();
@@ -592,7 +593,7 @@ class ServiceManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function guest_cannot_create_new_ticket_when_existing_requester_has_completed_ticket_pending_rating()
     {
         Mail::fake();
@@ -618,7 +619,7 @@ class ServiceManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function requester_can_send_message_from_public_tracking_when_ticket_is_open()
     {
         $ticket = $this->makeTicketFor($this->requester, 2);
@@ -639,7 +640,7 @@ class ServiceManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function requester_cannot_send_message_from_public_tracking_when_ticket_is_closed()
     {
         $ticket = $this->makeTicketFor($this->requester, 3);
@@ -658,7 +659,7 @@ class ServiceManagementTest extends TestCase
             ->count());
     }
 
-    /** @test */
+    #[Test]
     public function requester_can_send_message_with_attachments_from_public_tracking()
     {
         Storage::fake('public');
@@ -689,7 +690,7 @@ class ServiceManagementTest extends TestCase
         $this->assertStringContainsString('[attachments:', (string) $progress->progress_description);
     }
 
-    /** @test */
+    #[Test]
     public function public_tracking_evidence_download_requires_valid_ticket_context()
     {
         Storage::fake('public');

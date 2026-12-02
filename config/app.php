@@ -1,8 +1,5 @@
 <?php
 
-use Illuminate\Support\Facades\Facade;
-use Illuminate\Support\ServiceProvider;
-
 return [
 
     /*
@@ -142,46 +139,4 @@ return [
         // 'store'  => 'redis',
     ],
 
-    /*
-    |--------------------------------------------------------------------------
-    | Proveedores de Servicios Autocargados
-    |--------------------------------------------------------------------------
-    |
-    | Los proveedores listados aquí serán cargados automáticamente en cada
-    | petición a la aplicación. Puede agregar sus propios servicios para
-    | expandir la funcionalidad de la aplicación.
-    |
-    */
-
-    'providers' => ServiceProvider::defaultProviders()->merge([
-        /*
-         * Proveedores de Paquetes...
-         */
-
-        /*
-         * Proveedores de la Aplicación...
-         */
-        App\Providers\AppServiceProvider::class,
-        App\Providers\AuthServiceProvider::class,
-        // App\Providers\BroadcastServiceProvider::class,
-        App\Providers\EventServiceProvider::class,
-        App\Providers\RouteServiceProvider::class,
-    ])->toArray(),
-
-    /*
-    |--------------------------------------------------------------------------
-    | Alias de Clases
-    |--------------------------------------------------------------------------
-    |
-    | Este array de alias de clases será registrado al iniciar la aplicación.
-    | Los alias se cargan de forma "lazy" por lo que no afectan el rendimiento.
-    |
-    */
-
-    'aliases' => Facade::defaultAliases()->merge([
-        // 'Example' => App\Facades\Example::class,
-    ])->toArray(),
-
 ];
-
-

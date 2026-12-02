@@ -7,6 +7,7 @@ use App\Services\LocalRichTextImageStorageService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\File;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class LocalRichTextImageStorageServiceTest extends TestCase
 {
@@ -30,7 +31,7 @@ class LocalRichTextImageStorageServiceTest extends TestCase
         parent::tearDown();
     }
 
-    /** @test */
+    #[Test]
     public function resolve_base_path_uses_default_when_setting_is_missing()
     {
         $service = new LocalRichTextImageStorageService();
@@ -41,7 +42,7 @@ class LocalRichTextImageStorageServiceTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function store_binary_writes_file_and_sanitizes_extension()
     {
         $customRoot = storage_path('framework/testing/richtext-unit-' . uniqid());
@@ -58,7 +59,7 @@ class LocalRichTextImageStorageServiceTest extends TestCase
         $this->assertFileExists($result['absolute_path']);
     }
 
-    /** @test */
+    #[Test]
     public function resolve_absolute_path_normalizes_directory_separators()
     {
         $customRoot = storage_path('framework/testing/richtext-unit-' . uniqid());

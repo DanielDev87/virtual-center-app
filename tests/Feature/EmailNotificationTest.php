@@ -16,6 +16,7 @@ use App\Mail\TicketAssigned;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class EmailNotificationTest extends TestCase
 {
@@ -53,7 +54,7 @@ class EmailNotificationTest extends TestCase
         $this->requestType = RequestType::firstOrCreate(['type_name' => 'Email Test Type']);
     }
 
-    /** @test */
+    #[Test]
     public function email_is_sent_when_ticket_is_closed()
     {
         Mail::fake();
@@ -100,7 +101,7 @@ class EmailNotificationTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function email_is_sent_when_ticket_is_created()
     {
         Mail::fake();
@@ -126,7 +127,7 @@ class EmailNotificationTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function email_is_sent_when_service_is_rated()
     {
         Mail::fake();
@@ -156,7 +157,7 @@ class EmailNotificationTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function email_is_sent_when_ticket_is_assigned_to_collaborator()
     {
         Mail::fake();
@@ -195,7 +196,7 @@ class EmailNotificationTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function email_is_sent_to_requester_when_collaborator_posts_message()
     {
         Mail::fake();
@@ -232,7 +233,7 @@ class EmailNotificationTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function email_is_sent_to_collaborator_when_requester_posts_message()
     {
         Mail::fake();

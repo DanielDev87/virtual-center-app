@@ -2,15 +2,15 @@
 
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
 /*
 |--------------------------------------------------------------------------
-| Console Routes
+| Comandos de consola y tareas programadas
 |--------------------------------------------------------------------------
 |
-| This file is where you may define all of your Closure based console
-| commands. Each Closure is bound to a command instance allowing a
-| simple approach to interacting with each command's IO methods.
+| Los comandos de app/Console/Commands se registran automáticamente.
+| Aquí se definen los comandos basados en closures y el horario de tareas.
 |
 */
 
@@ -18,4 +18,5 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-
+Schedule::command('tickets:notify-overdue')->hourly()->withoutOverlapping();
+Schedule::command('tickets:escalate-sla')->hourly()->withoutOverlapping();

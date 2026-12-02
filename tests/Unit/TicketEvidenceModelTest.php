@@ -4,10 +4,11 @@ namespace Tests\Unit;
 
 use App\Models\TicketEvidence;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class TicketEvidenceModelTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function public_url_returns_evidences_view_for_filesystem_and_custom_disks()
     {
         $filesystem = new TicketEvidence();
@@ -24,7 +25,7 @@ class TicketEvidenceModelTest extends TestCase
         $this->assertSame(route('evidences.view', 102), $custom->public_url);
     }
 
-    /** @test */
+    #[Test]
     public function public_url_returns_inline_route_for_richtext_filesystem_disk()
     {
         $evidence = new TicketEvidence();
@@ -35,7 +36,7 @@ class TicketEvidenceModelTest extends TestCase
         $this->assertSame(route('evidences.inline', 201), $evidence->public_url);
     }
 
-    /** @test */
+    #[Test]
     public function public_url_returns_external_url_when_available()
     {
         $evidence = new TicketEvidence();
@@ -46,7 +47,7 @@ class TicketEvidenceModelTest extends TestCase
         $this->assertSame('https://drive.google.com/file/d/abc/view', $evidence->public_url);
     }
 
-    /** @test */
+    #[Test]
     public function public_url_returns_evidences_view_for_public_disk_with_path()
     {
         $evidence = new TicketEvidence();
@@ -57,7 +58,7 @@ class TicketEvidenceModelTest extends TestCase
         $this->assertSame(route('evidences.view', 301), $evidence->public_url);
     }
 
-    /** @test */
+    #[Test]
     public function public_url_returns_null_when_no_valid_source_is_available()
     {
         $evidence = new TicketEvidence();

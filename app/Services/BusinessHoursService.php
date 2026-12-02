@@ -31,7 +31,7 @@ class BusinessHoursService
         while ($remaining > 0) {
             $current = $this->moveToBusinessTime($current);
             $endOfDay = $current->copy()->setTime($this->endHour(), 0, 0);
-            $availableToday = $current->diffInMinutes($endOfDay);
+            $availableToday = (int) $current->diffInMinutes($endOfDay, true);
 
             if ($remaining <= $availableToday) {
                 return $current->addMinutes($remaining);
@@ -64,7 +64,7 @@ class BusinessHoursService
                 $segmentEnd = $end->lessThan($dayEnd) ? $end : $dayEnd;
 
                 if ($segmentEnd->greaterThan($segmentStart)) {
-                    $minutes += $segmentStart->diffInMinutes($segmentEnd);
+                    $minutes += (int) $segmentStart->diffInMinutes($segmentEnd, true);
                 }
             }
 

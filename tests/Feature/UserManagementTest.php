@@ -7,6 +7,7 @@ use App\Models\UserRole;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Auth;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class UserManagementTest extends TestCase
 {
@@ -34,7 +35,7 @@ class UserManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_create_a_new_user()
     {
         $newEmail = 'new_user_'.time().'@test.com';
@@ -58,7 +59,7 @@ class UserManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_update_a_user()
     {
         // Create user to update
@@ -89,7 +90,7 @@ class UserManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_cannot_create_user_with_duplicate_email()
     {
         // Existing user

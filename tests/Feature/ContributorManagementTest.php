@@ -14,6 +14,7 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class ContributorManagementTest extends TestCase
 {
@@ -94,7 +95,7 @@ class ContributorManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_can_set_priority_on_managed_ticket()
     {
         $ticket = $this->makeTicket(1);
@@ -113,7 +114,7 @@ class ContributorManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_cannot_set_priority_on_completed_ticket()
     {
         $ticket = $this->makeTicket(3);
@@ -131,7 +132,7 @@ class ContributorManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function primary_contributor_can_transfer_ticket_to_other_request_type()
     {
         $ticket = $this->makeTicket(2);
@@ -163,7 +164,7 @@ class ContributorManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_cannot_transfer_ticket_to_same_request_type()
     {
         $ticket = $this->makeTicket(2);
@@ -182,7 +183,7 @@ class ContributorManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_cannot_transfer_ticket_with_non_existing_request_type()
     {
         $ticket = $this->makeTicket(2);
@@ -201,7 +202,7 @@ class ContributorManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function non_primary_contributor_cannot_transfer_ticket()
     {
         $ticket = $this->makeTicket(2);
@@ -220,7 +221,7 @@ class ContributorManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_can_view_topic_queue_and_self_assign_ticket()
     {
         $ticket = Ticket::create([
@@ -265,7 +266,7 @@ class ContributorManagementTest extends TestCase
             ->assertSee('Para poder trabajar en él, debe asignárselo primero');
     }
 
-    /** @test */
+    #[Test]
     public function contributor_cannot_self_assign_ticket_outside_his_topic()
     {
         $ticket = Ticket::create([
@@ -292,7 +293,7 @@ class ContributorManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_can_self_assign_ticket_already_assigned_to_another_contributor()
     {
         $ticket = Ticket::create([
@@ -335,7 +336,7 @@ class ContributorManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_can_get_topic_queue_count_as_json()
     {
         Ticket::create([
@@ -360,7 +361,7 @@ class ContributorManagementTest extends TestCase
         $this->assertGreaterThanOrEqual(1, (int) $response->json('count'));
     }
 
-    /** @test */
+    #[Test]
     public function contributor_only_sees_and_takes_tickets_from_his_regional_pool()
     {
         if (!Schema::hasTable('request_type_regional_assignments')) {
@@ -440,7 +441,7 @@ class ContributorManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_can_view_and_self_assign_topic_ticket_routed_to_admin_area()
     {
         $adminAreaRole = UserRole::firstOrCreate(['role_name' => 'Admin Área'], ['is_active' => true]);
@@ -503,7 +504,7 @@ class ContributorManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_can_close_ticket_when_auto_progress_is_100()
     {
         $ticket = $this->makeTicket(2);
@@ -547,7 +548,7 @@ class ContributorManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_cannot_close_ticket_when_auto_progress_is_below_100()
     {
         $ticket = $this->makeTicket(2);
@@ -581,7 +582,7 @@ class ContributorManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_cannot_close_ticket_with_short_solution_detail()
     {
         $ticket = $this->makeTicket(2);
@@ -599,7 +600,7 @@ class ContributorManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_can_send_message_to_requester_when_ticket_is_open()
     {
         $ticket = $this->makeTicket(2);
@@ -619,7 +620,7 @@ class ContributorManagementTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_cannot_send_message_when_ticket_is_closed()
     {
         $ticket = $this->makeTicket(3);

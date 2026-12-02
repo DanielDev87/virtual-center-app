@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class ReportsExportTest extends TestCase
 {
@@ -82,7 +83,7 @@ class ReportsExportTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function tickets_report_can_be_exported_as_csv()
     {
         $response = $this->actingAs($this->admin)
@@ -96,7 +97,7 @@ class ReportsExportTest extends TestCase
         $response->assertHeader('Content-Disposition');
     }
 
-    /** @test */
+    #[Test]
     public function tickets_report_can_be_exported_as_printable_pdf_html()
     {
         $response = $this->actingAs($this->admin)
@@ -113,7 +114,7 @@ class ReportsExportTest extends TestCase
         $this->assertStringContainsString('window.print()', $content);
     }
 
-    /** @test */
+    #[Test]
     public function collaborators_report_with_filter_can_be_exported_as_csv()
     {
         $response = $this->actingAs($this->admin)
@@ -126,7 +127,7 @@ class ReportsExportTest extends TestCase
         $response->assertHeader('Content-Type', 'text/csv; charset=UTF-8');
     }
 
-    /** @test */
+    #[Test]
     public function progress_report_with_date_filter_can_be_exported_as_csv()
     {
         $response = $this->actingAs($this->admin)
@@ -140,7 +141,7 @@ class ReportsExportTest extends TestCase
         $response->assertHeader('Content-Disposition');
     }
 
-    /** @test */
+    #[Test]
     public function tickets_csv_contains_expected_column_headers()
     {
         $response = $this->actingAs($this->admin)
@@ -158,7 +159,7 @@ class ReportsExportTest extends TestCase
         $this->assertStringContainsString('Prioridad', $content);
     }
 
-    /** @test */
+    #[Test]
     public function tickets_csv_contains_the_created_ticket_data()
     {
         $response = $this->actingAs($this->admin)
@@ -174,7 +175,7 @@ class ReportsExportTest extends TestCase
         $this->assertStringContainsString($this->ticket->title, $content);
     }
 
-    /** @test */
+    #[Test]
     public function collaborators_csv_contains_expected_column_headers()
     {
         $response = $this->actingAs($this->admin)

@@ -5,6 +5,9 @@ namespace App\Providers;
 use App\Models\AppSetting;
 use App\Models\RequestType;
 use App\Models\Ticket;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -33,6 +36,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Limitador de peticiones para las rutas API (throttle:api)
+        RateLimiter::for('api', function (Request $request) {
+            return Limit::perMinute(60)->by($request->user()?->getAuthIdentifier() ?: $request->ip());
+        });
+
         // 1. Paginación con Bootstrap 5
         Paginator::useBootstrapFive();
 

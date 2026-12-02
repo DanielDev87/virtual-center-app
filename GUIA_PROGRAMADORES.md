@@ -1,6 +1,6 @@
 # Guia para Programadores - app-services-ula
 
-Esta guia esta enfocada en el trabajo de desarrollo diario sobre este proyecto Laravel 10.
+Esta guia esta enfocada en el trabajo de desarrollo diario sobre este proyecto Laravel 13.
 
 ## 1. Objetivo
 
@@ -11,7 +11,7 @@ Esta guia esta enfocada en el trabajo de desarrollo diario sobre este proyecto L
 
 ## 2. Stack real del proyecto
 
-- Backend: Laravel 10
+- Backend: Laravel 13
 - PHP: 8.2+
 - Frontend: Laravel Mix + Bootstrap + JS
 - DB: MySQL/MariaDB

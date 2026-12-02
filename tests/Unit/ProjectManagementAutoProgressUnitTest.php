@@ -4,6 +4,7 @@ namespace Tests\Unit;
 
 use App\Http\Controllers\ProjectManagementController;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class ProjectManagementAutoProgressUnitTest extends TestCase
 {
@@ -27,7 +28,7 @@ class ProjectManagementAutoProgressUnitTest extends TestCase
         return (object) ['sprints' => $sprints];
     }
 
-    /** @test */
+    #[Test]
     public function compute_auto_progress_returns_zero_when_ticket_has_no_sprint_tasks()
     {
         $controller = new ProjectManagementController();
@@ -38,7 +39,7 @@ class ProjectManagementAutoProgressUnitTest extends TestCase
         $this->assertSame(0, $result);
     }
 
-    /** @test */
+    #[Test]
     public function compute_auto_progress_returns_percentage_based_on_done_tasks()
     {
         $controller = new ProjectManagementController();
@@ -51,7 +52,7 @@ class ProjectManagementAutoProgressUnitTest extends TestCase
         $this->assertSame(50, $result);
     }
 
-    /** @test */
+    #[Test]
     public function recalculate_ticket_progress_updates_percentage_and_promotes_status_when_pending()
     {
         $controller = new ProjectManagementController();
@@ -98,7 +99,7 @@ class ProjectManagementAutoProgressUnitTest extends TestCase
         $this->assertSame(['progress_percentage' => 50, 'status' => 2], $ticket->updatedData);
     }
 
-    /** @test */
+    #[Test]
     public function recalculate_ticket_progress_only_updates_percentage_when_ticket_already_in_progress()
     {
         $controller = new ProjectManagementController();

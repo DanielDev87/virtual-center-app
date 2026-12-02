@@ -12,6 +12,7 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class AdminBulkImportTest extends TestCase
 {
@@ -33,7 +34,7 @@ class AdminBulkImportTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_bulk_import_roles_from_csv()
     {
         $admin = $this->createUserWithRole('Admin', 'bulk_admin');
@@ -61,7 +62,7 @@ class AdminBulkImportTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function monitor_cannot_open_bulk_import_screen()
     {
         $monitor = $this->createUserWithRole('Monitor', 'bulk_monitor');
@@ -72,7 +73,7 @@ class AdminBulkImportTest extends TestCase
         $response->assertForbidden();
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_preview_import_without_persisting_data()
     {
         $admin = $this->createUserWithRole('Admin', 'bulk_admin_preview');
@@ -99,7 +100,7 @@ class AdminBulkImportTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_download_csv_template_for_entities()
     {
         $admin = $this->createUserWithRole('Admin', 'bulk_admin_template');
@@ -112,7 +113,7 @@ class AdminBulkImportTest extends TestCase
         $response->assertDownload('plantilla_roles.csv');
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_bulk_import_job_positions_and_academic_entities()
     {
         $admin = $this->createUserWithRole('Admin', 'bulk_admin_catalog');
@@ -228,7 +229,7 @@ class AdminBulkImportTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function admin_can_bulk_import_course_with_multiple_program_codes()
     {
         $admin = $this->createUserWithRole('Admin', 'bulk_admin_multi_program');

@@ -5,6 +5,7 @@ namespace Tests\Unit;
 use PHPUnit\Framework\TestCase;
 use App\Mail\ServiceRated;
 use App\Models\Ticket;
+use PHPUnit\Framework\Attributes\Test;
 
 class ServiceRatedMailableTest extends TestCase
 {
@@ -15,7 +16,7 @@ class ServiceRatedMailableTest extends TestCase
         return $ticket;
     }
 
-    /** @test */
+    #[Test]
     public function envelope_subject_contains_ticket_number(): void
     {
         $mailable = new ServiceRated($this->makeTicket('TKT-2024-777'));
@@ -24,7 +25,7 @@ class ServiceRatedMailableTest extends TestCase
         $this->assertStringContainsString('TKT-2024-777', $envelope->subject);
     }
 
-    /** @test */
+    #[Test]
     public function envelope_subject_contains_calificacion_de_servicio(): void
     {
         $mailable = new ServiceRated($this->makeTicket('TKT-999'));
@@ -33,7 +34,7 @@ class ServiceRatedMailableTest extends TestCase
         $this->assertStringContainsString('Calificación de Servicio', $envelope->subject);
     }
 
-    /** @test */
+    #[Test]
     public function content_uses_service_rated_view(): void
     {
         $mailable = new ServiceRated($this->makeTicket());
@@ -42,7 +43,7 @@ class ServiceRatedMailableTest extends TestCase
         $this->assertSame('emails.service_rated', $content->view);
     }
 
-    /** @test */
+    #[Test]
     public function attachments_are_empty(): void
     {
         $mailable = new ServiceRated($this->makeTicket());
@@ -50,7 +51,7 @@ class ServiceRatedMailableTest extends TestCase
         $this->assertSame([], $mailable->attachments());
     }
 
-    /** @test */
+    #[Test]
     public function ticket_property_is_set_on_mailable(): void
     {
         $ticket = $this->makeTicket('TKT-789');
