@@ -10,8 +10,10 @@ use App\Models\TicketProgress;
 use App\Models\User;
 use App\Models\UserRole;
 use App\Models\Institution;
+use App\Models\AppSetting;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
@@ -26,6 +28,9 @@ class ServiceManagementTest extends TestCase
     protected $otherRequester;
     protected $contributor;
     protected $requestType;
+
+    /** @var array<int, string> Carpetas temporales a eliminar al terminar cada test. */
+    private array $temporaryDirectories = [];
 
     protected const PASSWORD_HASH = '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi';
 
@@ -66,6 +71,18 @@ class ServiceManagementTest extends TestCase
             ['type_name' => 'Service Test Type'],
             ['gestor_id' => $this->contributor->user_id, 'is_active' => true]
         );
+    }
+
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+
+        // Se elimina tras destruir la aplicación para que no queden archivos abiertos (Windows).
+        gc_collect_cycles();
+        foreach ($this->temporaryDirectories as $directory) {
+            (new Filesystem())->deleteDirectory($directory);
+        }
+        $this->temporaryDirectories = [];
     }
 
     private function makeTicketFor(User $requester, int $status = 1): Ticket
@@ -693,6 +710,17 @@ class ServiceManagementTest extends TestCase
     public function requester_can_send_message_with_attachments_from_public_tracking()
     {
         Storage::fake('public');
+
+        // Las evidencias locales se escriben directo en disco (no via Storage):
+        // se redirigen a una carpeta temporal que se elimina al terminar.
+        // En Windows la carpeta vacía puede sobrevivir hasta que termina el proceso;
+        // se barren las de ejecuciones anteriores.
+        foreach (glob(storage_path('framework/testing/evidence-feature-*'), GLOB_ONLYDIR) ?: [] as $stale) {
+            (new Filesystem())->deleteDirectory($stale);
+        }
+        $evidenceRoot = storage_path('framework/testing/evidence-feature-' . uniqid());
+        AppSetting::setValue('evidence_storage_root_path', $evidenceRoot);
+        $this->temporaryDirectories[] = $evidenceRoot;
 
         $ticket = $this->makeTicketFor($this->requester, 2);
 
