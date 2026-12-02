@@ -48,7 +48,7 @@ class TicketEvidenceControllerSourceResolutionUnitTest extends TestCase
         };
 
         $relation = Mockery::mock();
-        $relation->shouldReceive('with')->with('assignments')->andReturnSelf();
+        $relation->shouldReceive('with')->with(['assignments', 'requestType.regionalAssignments'])->andReturnSelf();
         $relation->shouldReceive('first')->andReturn($ticketStub);
 
         $evidence = Mockery::mock(TicketEvidence::class)->makePartial();

@@ -106,6 +106,36 @@ class ServiceManagementTest extends TestCase
     }
 
     #[Test]
+    public function guest_gets_similar_ticket_suggestions_without_ticket_details()
+    {
+        $ticket = $this->makeTicketFor($this->requester, 1);
+        $ticket->update(['title' => 'Falla impresora laboratorio quimica']);
+
+        $response = $this->getJson(route('service-management.similar', [
+            'request_type_id' => $this->requestType->type_id,
+            'title' => 'Impresora del laboratorio con falla',
+        ]));
+
+        $response->assertOk()->assertJsonStructure(['results']);
+
+        $results = collect($response->json('results'));
+        $this->assertNotEmpty($results);
+        // Un invitado solo ve que existe una solicitud similar, no sus datos.
+        $results->each(function (array $result) {
+            $this->assertFalse($result['accessible']);
+            $this->assertNull($result['title']);
+            $this->assertNull($result['url']);
+        });
+    }
+
+    #[Test]
+    public function similar_ticket_suggestions_require_request_type()
+    {
+        $this->getJson(route('service-management.similar', ['title' => 'Impresora']))
+            ->assertStatus(422);
+    }
+
+    #[Test]
     public function blocked_topic_incident_prevents_new_ticket_creation()
     {
         $this->requestType->update([
