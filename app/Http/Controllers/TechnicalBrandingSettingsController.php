@@ -43,6 +43,14 @@ class TechnicalBrandingSettingsController extends Controller
         'mail_smtp_encryption' => 'tls',
     ];
 
+    /**
+     * Claves agregadas despues del formato original de exportacion. Si un archivo
+     * antiguo no las trae, se conserva el valor actual (o el predeterminado).
+     */
+    private const IMPORT_KEYS_ADDED_LATER = [
+        'branding_institution_name', // HU-055
+    ];
+
     public function edit()
     {
         $settings = [];
@@ -164,6 +172,12 @@ class TechnicalBrandingSettingsController extends Controller
         foreach (self::SETTING_KEYS as $key) {
             if (array_key_exists($key, $decoded['settings'])) {
                 $filtered[$key] = $decoded['settings'][$key];
+            }
+        }
+
+        foreach (self::IMPORT_KEYS_ADDED_LATER as $key) {
+            if (!array_key_exists($key, $filtered)) {
+                $filtered[$key] = AppSetting::getValue($key, self::DEFAULTS[$key] ?? null);
             }
         }
 

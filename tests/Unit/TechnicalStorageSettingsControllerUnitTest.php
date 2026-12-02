@@ -8,6 +8,7 @@ use App\Services\LocalEvidenceStorageService;
 use App\Services\LocalRichTextImageStorageService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use Illuminate\Validation\ValidationException;
 use Mockery;
 use ReflectionClass;
@@ -62,6 +63,10 @@ class TechnicalStorageSettingsControllerUnitTest extends TestCase
 
         $evidencePath = storage_path('framework/testing/storage-settings-evidence-' . uniqid());
         $richTextPath = storage_path('framework/testing/storage-settings-richtext-' . uniqid());
+        $this->beforeApplicationDestroyed(function () use ($evidencePath, $richTextPath) {
+            File::deleteDirectory($evidencePath);
+            File::deleteDirectory($richTextPath);
+        });
 
         $request = Request::create('/technical/storage-settings', 'PUT', [
             'evidence_storage_provider' => 'filesystem',
