@@ -13,7 +13,7 @@
         "production": "mix --production"
     },
     "devDependencies": {
-        "axios": "^1.1.2",
+        "axios": "^1.22.0",
         "browser-sync": "^3.0.4",
         "browser-sync-webpack-plugin": "^2.3.0",
         "laravel-mix": "^6.0.49",
